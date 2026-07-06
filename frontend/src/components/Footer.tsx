@@ -9,7 +9,7 @@ const Footer = (): JSX.Element => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900">WellNest A/B</h3>
+            <h3 className="text-lg font-semibold text-gray-900">AlphaBeta Spend</h3>
             <p className="text-sm text-gray-600">
               Rigorous statistical testing and generative memo analysis for product engineering.
             </p>
@@ -79,7 +79,7 @@ const Footer = (): JSX.Element => {
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-gray-200">
           <p className="text-sm text-gray-500 text-center">
-            © {new Date().getFullYear()} WellNest A/B Experimentation Engine. All rights reserved.
+            © {new Date().getFullYear()} AlphaBeta Spend Experimentation Engine. All rights reserved.
           </p>
         </div>
       </div>

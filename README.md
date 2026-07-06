@@ -1,4 +1,4 @@
-# WellNest A/B — E-Commerce A/B Testing & Experimentation Analytics Platform
+# AlphaBeta Spend — E-Commerce A/B Testing & Experimentation Analytics Platform
 
 This is an end-to-end self-serve Experimentation & A/B Testing Platform. It is designed to replace gut-feel decisions with statistical rigor, featuring deterministic hashing randomization, sample ratio mismatch (SRM) checks, CUPED-adjusted variance reduction, sequential peeking boundaries (O'Brien-Fleming), safety guardrails monitoring, and generative AI stakeholder decision memos.
 

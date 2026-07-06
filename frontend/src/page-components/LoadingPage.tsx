@@ -1,6 +1,6 @@
-import React, { JSX } from 'react'
+import React from 'react'
 
-const LoadingSpinner = (): JSX.Element => (
+const LoadingSpinner: React.FC = () => (
   <div className="min-h-screen flex items-center justify-center">
     <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-emerald-700"></div>
   </div>

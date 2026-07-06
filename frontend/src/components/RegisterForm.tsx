@@ -50,7 +50,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
 
       if (response) {
         toast.success("User registered successfully!");
-        router.replace('/');
+        router.replace('/dashboard');
       } else {
         toast.error("Failed to signup. Please try again.");
         router.replace('/register');
@@ -86,8 +86,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
 
       if (success) {
         toast.success('User created successfully!');
-
-        router.replace('/');
+        router.replace('/dashboard');
       } else {
         toast.error("Failed to login by Google. Please try again.");
         router.replace('/login');
@@ -137,7 +136,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
               </div>
               <h2 className="text-2xl font-bold text-gray-900">Create Your Account</h2>
               <p className="mt-1 text-xs text-gray-600">
-                Join the WellNest A/B Experimentation Hub workspace
+                Join the AlphaBeta Spend Experimentation Hub workspace
               </p>
             </div>
 

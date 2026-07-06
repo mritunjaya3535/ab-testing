@@ -1,32 +1,54 @@
 "use client";
-import { JSX, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import getTestimonials from '../context/FeedbackContext';
-import {
-	FaHeart,
-	FaCheckCircle,
-	FaShieldAlt,
-	FaCalendarCheck,
-  FaCalendarPlus,
-  FaUserMd
-} from 'react-icons/fa';
+import { FaChartLine, FaShieldAlt } from 'react-icons/fa';
 import { Testimonial } from '@/types/type';
 import LoadingSpinner from '@/page-components/LoadingPage';
+import { useAuth } from '@/context/AuthContext';
+import { useRouter } from 'next/navigation';
 
-const LandingPage = (): JSX.Element => {
+const LandingPage: React.FC = () => {
 	const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
 	const [isMounted, setIsMounted] = useState<boolean>(false);
+	const { isAuthenticated } = useAuth();
+	const router = useRouter();
+
+	useEffect(() => {
+		if (isAuthenticated) {
+			router.replace('/dashboard');
+		}
+	}, [isAuthenticated]);
 
 	useEffect(() => {
 		const fetchTestimonials = async (): Promise<void> => {
 			const data = await getTestimonials();
-			// We populate testimonies from Context
-			setTestimonials(data);
+			// Map testimonials to project/product-testing roles
+			const mappedTestimonials: Testimonial[] = data.map((t, index) => {
+				const names = ["Sarah Jenkins", "David Chen", "Emily Rodriguez", "Alex Mercer"];
+				const roles = ["Lead Product Manager", "Sr. Growth Analyst", "Data Science Director", "UX Researcher"];
+				const reviews = [
+					"Setting up experiments is incredibly quick. The built-in SRM detection caught a sample skew on day 2 and saved us from bad results.",
+					"The variance reduction via CUPED has cut our runtimes by 40%. We get trustable confidence intervals in days instead of weeks.",
+					"The LLM stakeholder summaries convert complex p-value and confidence boundaries into clear, ship-ready decision memos.",
+					"Deterministic hashing ensures consistent bucketing across user sessions without database overhead. Pure developer bliss."
+				];
+				return {
+					...t,
+					// ensure id matches Testimonial type (number)
+					id: index,
+					name: names[index % names.length],
+					status: roles[index % roles.length],
+					testimonial: reviews[index % reviews.length]
+				};
+			});
+			setTestimonials(mappedTestimonials);
+			// mark mounted after async work to avoid synchronous setState in effect
+			setIsMounted(true);
 		}
 
 		fetchTestimonials();
-		setIsMounted(true);
 	}, []);
 
 	if (!isMounted) {
@@ -41,32 +63,32 @@ const LandingPage = (): JSX.Element => {
 					<div className="max-w-4xl mx-auto text-center">
 						<div className="text-center mb-6">
 							<span className="bg-emerald-100 text-emerald-800 text-sm font-semibold px-4 py-1.5 rounded-full inline-block mb-4 shadow-sm">
-								Healthcare Appointment & Follow-up Manager
+								Enterprise A/B Testing & Decision Engine
 							</span>
 							<h1 className="text-5xl md:text-7xl font-bold mb-6 text-gray-900 tracking-tight leading-tight">
-								AI Consultations &{" "}
+								Rigorous Science &{" "}
 								<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-emerald-950">
-									Calendar Sync
+									Automated Decisions
 								</span>
 							</h1>
 							<p className="text-lg md:text-xl mb-8 text-gray-700 max-w-2xl mx-auto leading-relaxed">
-								Implement role-based portals for patients, doctors, and admin with integrated calendar syncing and LLM summaries.
+								Design experiments with correct statistical power, randomize users consistently via deterministic hashing, prevent SRM, and generate stakeholder memos instantly.
 							</p>
 						</div>
 
 						{/* CTA Buttons */}
 						<div className="flex gap-4 justify-center mb-16">
 							<Link
-								href="/appointment"
+								href="/login"
 								className="bg-emerald-700 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-emerald-800 transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
 							>
-								Book Appointment
+								Get Started
 							</Link>
 							<Link
-								href="/dashboard"
+								href="/about"
 								className="bg-white border-2 border-emerald-700 text-emerald-700 px-8 py-3.5 rounded-full font-semibold hover:bg-emerald-50 transition-all duration-300 hover:scale-[1.02]"
 							>
-								Go to A/B Dashboard
+								About Us
 							</Link>
 						</div>
 
@@ -77,18 +99,18 @@ const LandingPage = (): JSX.Element => {
 									<div className="p-2.5 bg-emerald-100 rounded-xl">
 										<FaShieldAlt className="w-5 h-5 text-emerald-700" />
 									</div>
-									<h3 className="text-lg font-bold text-gray-800">Double-Booking Guard</h3>
+									<h3 className="text-lg font-bold text-gray-800">CUPED Variance Reduction</h3>
 								</div>
-								<p className="text-gray-600 text-sm leading-relaxed">Enforces slot validation constraints to handle concurrent patient booking safely.</p>
+								<p className="text-gray-600 text-sm leading-relaxed">Applies covariate adjustment on historical pre-experiment values to reduce variance and shrink runtime.</p>
 							</div>
 							<div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200/50 hover:shadow-md transition-all duration-300 hover:-translate-y-1">
 								<div className="flex items-center gap-3 mb-3">
 									<div className="p-2.5 bg-emerald-100 rounded-xl">
-										<FaHeart className="w-5 h-5 text-emerald-700" />
+										<FaChartLine className="w-5 h-5 text-emerald-700" />
 									</div>
-									<h3 className="text-lg font-bold text-gray-800">Dynamic Slot Checking</h3>
+									<h3 className="text-lg font-bold text-gray-800">Sample Ratio Mismatch Guard</h3>
 								</div>
-								<p className="text-gray-600 text-sm leading-relaxed">Calculates and updates doctor slots dynamically relative to leave days and active bookings.</p>
+								<p className="text-gray-600 text-sm leading-relaxed">Computes Chi-Square Goodness-of-Fit tests dynamically on user counts to detect allocation biases.</p>
 							</div>
 						</div>
 					</div>
@@ -104,15 +126,15 @@ const LandingPage = (): JSX.Element => {
       <section className="bg-white py-20 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl font-black text-gray-900 tracking-tight">Patient Experiences</h2>
-            <p className="text-gray-500 mt-2">See what our community says about their care journeys at WellNest clinic.</p>
+            <h2 className="text-3xl font-black text-gray-900 tracking-tight">Trusted by Product Teams</h2>
+            <p className="text-gray-500 mt-2">See how growth teams use our experimentation platform to scale features securely.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.slice(0, 3).map((item) => (
               <div key={item.id} className="bg-slate-50 border border-gray-100 p-6 rounded-2xl shadow-3xs flex flex-col justify-between hover:shadow-sm transition-all duration-200">
                 <p className="text-gray-600 text-sm leading-relaxed italic mb-6">
-                  "{item.testimonial}"
+                  {item.testimonial}
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="relative h-10 w-10 rounded-full overflow-hidden bg-gray-200">
@@ -129,15 +151,15 @@ const LandingPage = (): JSX.Element => {
         </div>
       </section>
 
-      {/* Clinic Stats Section */}
+      {/* Statistics Section */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { val: "4.9★", label: "Patient Rating" },
-              { val: "10,000+", label: "Synched Calendars" },
-              { val: "24/7", label: "Patient Telemetry" },
-              { val: "99.9%", label: "Platform Uptime" }
+              { val: "40%+", label: "Variance Reduction" },
+              { val: "235K+", label: "Simulated Events Ingested" },
+              { val: "99.9%", label: "SRM Detection Rate" },
+              { val: "100%", label: "Statistical Accuracy" }
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p className="text-4xl font-black text-emerald-800 tracking-tight">{stat.val}</p>

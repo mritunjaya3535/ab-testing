@@ -2,7 +2,7 @@
 import React, { useState, useEffect, JSX } from "react";
 import {
   LayoutGrid, PlusCircle, Inbox, ClipboardList, Users, Activity,
-  ChevronDown, Beaker, FlaskConical, AlertTriangle, ShieldCheck, CheckCircle
+  ChevronDown, Beaker, FlaskConical, AlertTriangle, ShieldCheck, CheckCircle, LogOut
 } from "lucide-react";
 import Dashboard from "@/components/Dashboard";
 import ExperimentDesigner from "@/components/ExperimentDesigner";
@@ -10,6 +10,8 @@ import ExperimentDetail from "@/components/ExperimentDetail";
 import EventIngestor from "@/components/EventIngestor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 const BACKEND_URL = "http://localhost:8081";
 
@@ -30,6 +32,8 @@ interface AuditRecord {
 }
 
 export default function DashboardRoute(): JSX.Element {
+  const { logout } = useAuth();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"dashboard" | "create" | "detail" | "ingestion" | "audit">("dashboard");
   const [selectedExpId, setSelectedExpId] = useState<string | null>(null);
 
@@ -198,6 +202,17 @@ export default function DashboardRoute(): JSX.Element {
                 }`}>
                 {userRole}
               </span>
+
+              <button
+                onClick={() => {
+                  logout();
+                  router.replace("/login");
+                }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 transition-all border border-rose-200/50 cursor-pointer shadow-3xs"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Logout
+              </button>
             </div>
 
           </div>

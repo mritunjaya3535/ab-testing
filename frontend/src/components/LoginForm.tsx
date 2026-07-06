@@ -27,7 +27,7 @@ const LoginForm = (): JSX.Element => {
 	useEffect(() => {
 		if (isAuthenticated) {
 			toast.error("User already exists");
-			router.replace("/");
+			router.replace("/dashboard");
 		}
 	}, []);
 
@@ -42,7 +42,7 @@ const LoginForm = (): JSX.Element => {
 
 			if (success) {
 				toast.success("Login successful!");
-				router.replace('/');
+				router.replace('/dashboard');
 			} else {
 				toast.error("Failed to login. Please try again.");
 				router.replace('/login');
@@ -80,7 +80,7 @@ const LoginForm = (): JSX.Element => {
 
 			if (success) {
 				toast.success("Logged in successfully!");
-				router.replace('/');
+				router.replace('/dashboard');
 			} else {
 				toast.error("Failed to login by Google. Please try again.");
 				router.replace('/login');

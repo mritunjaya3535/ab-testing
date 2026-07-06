@@ -1,15 +1,19 @@
-'use client';
-import React from 'react'
-import dynamic from 'next/dynamic';
+"use client";
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
 
-const Header = dynamic(() => import("@/components/Header"), { ssr: false });
-const AppointmentPage = dynamic(() => import("@/page-components/AppointmentPage"), { ssr: false });
+export default function AppointmentRedirect() {
+  const router = useRouter();
+  const { isAuthenticated } = useAuth();
 
-export default function Appointment() {
-  return (
-    <>
-      <Header />
-      <AppointmentPage />
-    </>
-  )
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace('/dashboard');
+    } else {
+      router.replace('/login');
+    }
+  }, [isAuthenticated, router]);
+
+  return null;
 }

@@ -20,7 +20,7 @@ const Footer = (): JSX.Element => {
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Quick Links</h3>
             <ul className="mt-4 space-y-2">
               <li>
-                <Link href="/" className="text-sm text-gray-600 hover:text-emerald-600">
+                <Link href="/" className="text-sm text-gray-600 hover:text-cyan-600">
                   Dashboard Hub
                 </Link>
               </li>
@@ -42,17 +42,17 @@ const Footer = (): JSX.Element => {
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Legal</h3>
             <ul className="mt-4 space-y-2">
               <li>
-                <Link href="#" className="text-sm text-gray-600 hover:text-emerald-600">
+                <Link href="#" className="text-sm text-gray-600 hover:text-cyan-600">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-sm text-gray-600 hover:text-emerald-600">
+                <Link href="#" className="text-sm text-gray-600 hover:text-cyan-600">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-sm text-gray-600 hover:text-emerald-600">
+                <Link href="#" className="text-sm text-gray-600 hover:text-cyan-600">
                   Cookie Policy
                 </Link>
               </li>

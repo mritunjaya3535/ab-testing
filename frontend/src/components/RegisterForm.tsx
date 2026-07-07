@@ -39,11 +39,11 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data: SignUpRequest = { 
-      role: role === "Admin" ? "ADMIN" : role === "Owner" ? "OWNER" : "VIEWER", 
-      name: formData.name, 
-      email: formData.email, 
-      password: formData.password 
+    const data: SignUpRequest = {
+      role: role === "Admin" ? "ADMIN" : role === "Owner" ? "OWNER" : "VIEWER",
+      name: formData.name,
+      email: formData.email,
+      password: formData.password
     };
     try {
       const response = await signup(data);
@@ -111,7 +111,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-emerald-50/30 to-emerald-100/30 flex items-center justify-center px-4 py-12 pt-20">
+    <div className="min-h-screen bg-gradient-to-b from-white via-cyan-50/30 to-cyan-100/30 flex items-center justify-center px-4 py-12 pt-20">
       <div className="max-w-4xl w-full bg-white rounded-2xl shadow-xl overflow-hidden">
         <div className="md:flex md:flex-row-reverse">
           {/* Left side image (hidden on small screens) */}
@@ -147,11 +147,10 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                   key={r}
                   type="button"
                   onClick={() => setRole(r)}
-                  className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
-                    role === r
-                      ? 'bg-white text-emerald-700 shadow-sm border border-gray-200/50'
-                      : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50/50'
-                  }`}
+                  className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${role === r
+                    ? 'bg-white text-cyan-700 shadow-sm border border-gray-200/50'
+                    : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50/50'
+                    }`}
                 >
                   {r}
                 </button>
@@ -176,7 +175,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="appearance-none block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder:pl-5 placeholder:pt-2"
+                    className="appearance-none block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 placeholder:pl-5 placeholder:pt-2"
                     placeholder="Enter your full name"
                   />
                 </div>
@@ -198,7 +197,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="appearance-none block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder:pl-5 placeholder:pt-2"
+                    className="appearance-none block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 placeholder:pl-5 placeholder:pt-2"
                     placeholder="Enter your email"
                   />
                 </div>
@@ -220,7 +219,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                     required
                     value={formData.password}
                     onChange={handleChange}
-                    className="appearance-none block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder:pl-5 placeholder:pt-2"
+                    className="appearance-none block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 placeholder:pl-5 placeholder:pt-2"
                     placeholder="Create a password"
                   />
                   <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
@@ -255,7 +254,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                     required
                     value={formData.confirmPassword}
                     onChange={handleChange}
-                    className="appearance-none block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder:pl-5 placeholder:pt-2"
+                    className="appearance-none block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 placeholder:pl-5 placeholder:pt-2"
                     placeholder="Confirm your password"
                   />
                 </div>
@@ -268,15 +267,15 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                   name="terms"
                   type="checkbox"
                   required
-                  className="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-gray-300 rounded"
+                  className="h-4 w-4 text-cyan-600 focus:ring-cyan-500 border-gray-300 rounded"
                 />
                 <label htmlFor="terms" className="ml-2 block text-sm text-gray-700">
                   I agree to the{' '}
-                  <a href="#" className="font-medium text-emerald-600 hover:text-emerald-500">
+                  <a href="#" className="font-medium text-cyan-600 hover:text-cyan-500">
                     Terms and Conditions
                   </a>{' '}
                   and{' '}
-                  <a href="#" className="font-medium text-emerald-600 hover:text-emerald-500">
+                  <a href="#" className="font-medium text-cyan-600 hover:text-cyan-500">
                     Privacy Policy
                   </a>
                 </label>
@@ -286,7 +285,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
               <div>
                 <button
                   type="submit"
-                  className="w-full cursor-pointer flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors duration-300"
+                  className="w-full cursor-pointer flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition-colors duration-300"
                 >
                   Create Account
                 </button>
@@ -309,7 +308,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                     onClick={handleGoogleAuthentication}
                     disabled={loadingGoogle}
                     aria-label="Continue with Google"
-                    className="w-full cursor-pointer disabled:cursor-not-allowed inline-flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+                    className="w-full cursor-pointer disabled:cursor-not-allowed inline-flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
                   >
                     <svg className="h-5 w-5 mr-2" viewBox="0 0 533.5 544.3" xmlns="http://www.w3.org/2000/svg" aria-hidden>
                       <path fill="#4285F4" d="M533.5 278.4c0-17.3-1.6-34-4.7-50.2H272v95.1h147.1c-6.3 34.1-25 62.9-53.6 82.2v68.2h86.6c50.6-46.6 81.4-115.4 81.4-190.3z" />
@@ -327,7 +326,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
             <div className="text-center mt-6">
               <p className="text-sm text-gray-600">
                 Already have an account?{' '}
-                <a href="/login" className="font-medium text-emerald-600 hover:text-emerald-500">
+                <a href="/login" className="font-medium text-cyan-600 hover:text-cyan-500">
                   Sign in
                 </a>
               </p>

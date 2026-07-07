@@ -24,7 +24,7 @@ const FeedbackForm = (): JSX.Element => {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition duration-200 ease-in-out"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition duration-200 ease-in-out"
             placeholder="Enter your name"
             required
           />
@@ -35,14 +35,14 @@ const FeedbackForm = (): JSX.Element => {
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
             rows={4}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition duration-200 ease-in-out"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition duration-200 ease-in-out"
             placeholder="Share your thoughts..."
             required
           />
         </div>
         <button
           type="submit"
-          className="w-full px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors duration-300 shadow-md hover:shadow-lg"
+          className="w-full px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-colors duration-300 shadow-md hover:shadow-lg"
         >
           Submit Feedback
         </button>

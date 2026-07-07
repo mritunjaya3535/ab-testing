@@ -94,9 +94,9 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
       label: "Running Tests",
       value: runningCount,
       icon: Activity,
-      iconBg: "bg-emerald-50",
-      iconColor: "text-emerald-600",
-      accent: "border-l-emerald-500",
+      iconBg: "bg-cyan-50",
+      iconColor: "text-cyan-600",
+      accent: "border-l-cyan-500",
       trend: "Live",
     },
     {
@@ -112,9 +112,9 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
       label: "SRM Detected",
       value: srmCount,
       icon: AlertTriangle,
-      iconBg: srmCount > 0 ? "bg-rose-50" : "bg-gray-50",
-      iconColor: srmCount > 0 ? "text-rose-600" : "text-gray-400",
-      accent: srmCount > 0 ? "border-l-rose-500" : "border-l-gray-200",
+      iconBg: srmCount > 0 ? "bg-cyan-50" : "bg-gray-50",
+      iconColor: srmCount > 0 ? "text-cyan-600" : "text-gray-400",
+      accent: srmCount > 0 ? "border-l-cyan-500" : "border-l-gray-200",
       trend: srmCount > 0 ? "⚠️ Review" : "Nominal",
     },
     {
@@ -133,13 +133,13 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
-          <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">Experimentation Hub</p>
+          <p className="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-1">Experimentation Hub</p>
           <h1 className="text-2xl font-black tracking-tight text-gray-900">Product Experiments</h1>
           <p className="text-gray-500 mt-1 text-sm">Design, monitor, and analyze statistically rigorous product experiments.</p>
         </div>
         <button
           onClick={onNavigateToCreate}
-          className="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 text-sm font-semibold rounded-xl flex items-center gap-1.5 transition-all duration-200 shadow-sm hover:scale-[1.01]"
+          className="bg-cyan-700 hover:bg-cyan-800 text-white px-5 py-2.5 text-sm font-semibold rounded-xl flex items-center gap-1.5 transition-all duration-200 shadow-sm hover:scale-[1.01]"
         >
           <span className="text-white text-lg leading-none">+</span>
           New Experiment
@@ -155,11 +155,10 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">{stat.label}</p>
-                  <p className={`text-4xl font-black mt-2 tracking-tight ${
-                    (stat.label === "SRM Detected" && srmCount > 0) ? "text-rose-600" :
+                  <p className={`text-4xl font-black mt-2 tracking-tight ${(stat.label === "SRM Detected" && srmCount > 0) ? "text-cyan-600" :
                     (stat.label === "Guardrail Breaches" && breachCount > 0) ? "text-amber-600" :
-                    "text-gray-900"
-                  }`}>
+                      "text-gray-900"
+                    }`}>
                     {stat.value}
                   </p>
                 </div>
@@ -168,11 +167,10 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
                 </div>
               </div>
               <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between items-center text-xs">
-                <span className={`font-semibold ${
-                  (stat.label === "SRM Detected" && srmCount > 0) ? "text-rose-500" :
+                <span className={`font-semibold ${(stat.label === "SRM Detected" && srmCount > 0) ? "text-cyan-500" :
                   (stat.label === "Guardrail Breaches" && breachCount > 0) ? "text-amber-500" :
-                  "text-gray-400"
-                }`}>{stat.trend}</span>
+                    "text-gray-400"
+                  }`}>{stat.trend}</span>
               </div>
             </div>
           );
@@ -197,10 +195,9 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
           <div className="max-h-44 overflow-y-auto space-y-2 pr-1">
             {alerts.map((alert) => (
               <div key={alert.id} className="flex items-start gap-3 text-sm bg-white p-3.5 rounded-xl border border-amber-100 shadow-3xs">
-                <span className={`mt-0.5 px-2 py-0.5 text-[9px] font-black rounded-full border ${
-                  alert.type === "SRM_DETECTED" ? "bg-rose-50 text-rose-700 border-rose-100" :
+                <span className={`mt-0.5 px-2 py-0.5 text-[9px] font-black rounded-full border ${alert.type === "SRM_DETECTED" ? "bg-cyan-50 text-cyan-700 border-cyan-100" :
                   "bg-amber-50 text-amber-700 border-amber-100"
-                }`}>
+                  }`}>
                   {alert.type.replace(/_/g, " ")}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -234,14 +231,14 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
         {loading ? (
           <div className="px-6 py-16 text-center">
             <div className="flex flex-col items-center gap-3 text-gray-400">
-              <Activity className="h-8 w-8 animate-pulse text-emerald-500" />
+              <Activity className="h-8 w-8 animate-pulse text-cyan-500" />
               <p className="text-sm font-semibold">Loading experiments...</p>
             </div>
           </div>
         ) : experiments.length === 0 ? (
           <div className="px-6 py-20 text-center flex flex-col items-center justify-center gap-4">
-            <div className="h-16 w-16 rounded-2xl bg-emerald-50 flex items-center justify-center">
-              <Info className="h-8 w-8 text-emerald-300" />
+            <div className="h-16 w-16 rounded-2xl bg-cyan-50 flex items-center justify-center">
+              <Info className="h-8 w-8 text-cyan-300" />
             </div>
             <div>
               <p className="font-semibold text-gray-700">No experiments yet</p>
@@ -249,7 +246,7 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
             </div>
             <button
               onClick={onNavigateToCreate}
-              className="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold rounded-xl shadow-sm transition-all"
+              className="bg-cyan-700 hover:bg-cyan-800 text-white px-4 py-2 text-xs font-bold rounded-xl shadow-sm transition-all"
             >
               Create First Experiment
             </button>
@@ -284,19 +281,18 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
                       onClick={() => onViewExperiment(exp.id)}
                     >
                       <td className="py-4 px-6 max-w-xs">
-                        <div className="font-semibold text-gray-900 truncate group-hover:text-emerald-700 transition-colors">
+                        <div className="font-semibold text-gray-900 truncate group-hover:text-cyan-700 transition-colors">
                           {exp.name}
                         </div>
                         <div className="text-xs text-gray-400 truncate mt-0.5">{exp.hypothesis}</div>
                       </td>
                       <td className="py-4 px-6">
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full border ${
-                          exp.status === "RUNNING" ? "bg-emerald-50 text-emerald-700 border-emerald-100" :
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full border ${exp.status === "RUNNING" ? "bg-cyan-50 text-cyan-700 border-cyan-100" :
                           exp.status === "CONCLUDED" ? "bg-teal-50 text-teal-800 border-teal-100" :
-                          exp.status === "PAUSED" ? "bg-amber-50 text-amber-700 border-amber-100" :
-                          "bg-gray-50 text-gray-500 border-gray-200"
-                        }`}>
-                          {exp.status === "RUNNING" && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />}
+                            exp.status === "PAUSED" ? "bg-amber-50 text-amber-700 border-amber-100" :
+                              "bg-gray-50 text-gray-500 border-gray-200"
+                          }`}>
+                          {exp.status === "RUNNING" && <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 animate-pulse" />}
                           {exp.status}
                         </span>
                       </td>
@@ -312,7 +308,7 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-2 min-w-[100px]">
                           <div className="flex-1 bg-gray-100 rounded-full h-1.5 overflow-hidden">
-                            <div className="bg-emerald-500 h-full rounded-full transition-all" style={{ width: `${progress}%` }} />
+                            <div className="bg-cyan-500 h-full rounded-full transition-all" style={{ width: `${progress}%` }} />
                           </div>
                           <span className="text-[10px] text-gray-400 font-semibold whitespace-nowrap">
                             {Math.round(progress)}%
@@ -325,7 +321,7 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
                       <td className="py-4 px-6">
                         <div className="flex flex-wrap gap-1.5">
                           {hasSRM && (
-                            <span className="px-2 py-0.5 bg-rose-50 border border-rose-100 text-rose-700 text-[10px] font-bold rounded">
+                            <span className="px-2 py-0.5 bg-cyan-50 border border-cyan-100 text-cyan-700 text-[10px] font-bold rounded">
                               ⚠️ SRM
                             </span>
                           )}
@@ -335,7 +331,7 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
                             </span>
                           )}
                           {!hasSRM && !hasBreach && (
-                            <span className="px-2 py-0.5 bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] font-bold rounded">
+                            <span className="px-2 py-0.5 bg-cyan-50 border border-cyan-100 text-cyan-700 text-[10px] font-bold rounded">
                               ✓ Healthy
                             </span>
                           )}
@@ -347,7 +343,7 @@ export default function Dashboard({ onViewExperiment, onNavigateToCreate, backen
                             e.stopPropagation();
                             onViewExperiment(exp.id);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-emerald-600 hover:border-emerald-600 hover:text-white border border-gray-200 text-gray-700 font-bold text-xs rounded-lg transition-all duration-200 shadow-sm"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-cyan-600 hover:border-cyan-600 hover:text-white border border-gray-200 text-gray-700 font-bold text-xs rounded-lg transition-all duration-200 shadow-sm"
                         >
                           Analyze <ArrowUpRight className="h-3.5 w-3.5" />
                         </button>

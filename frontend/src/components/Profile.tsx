@@ -22,8 +22,8 @@ type UserProfile = Patient | Doctor;
 
 const LoadingPage: FC = () => (
 	<div className="min-h-screen bg-slate-50 flex items-center justify-center">
-		<div className="flex items-center space-x-2 text-emerald-600">
-			<svg className="animate-spin h-6 w-6 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+		<div className="flex items-center space-x-2 text-cyan-600">
+			<svg className="animate-spin h-6 w-6 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
 				<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
 				<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
 			</svg>
@@ -79,7 +79,7 @@ const ProfileCard: FC<ProfileCardProps> = ({ user }) => {
 			<img
 				src={imgSrc}
 				alt="User Profile"
-				className="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-emerald-200 object-cover"
+				className="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-cyan-200 object-cover"
 				onError={() => setImgSrc("/images/user-default.png")}
 			/>
 			<h1 className="text-3xl font-bold text-slate-900">{user.name}</h1>
@@ -121,7 +121,7 @@ const ProfileCard: FC<ProfileCardProps> = ({ user }) => {
 			{isPatient && (
 				<button
 					onClick={openRegistrationForm}
-					className="mt-8 w-full bg-emerald-600 text-white font-semibold py-3 rounded-lg hover:bg-emerald-700 transition-colors cursor-pointer"
+					className="mt-8 w-full bg-cyan-600 text-white font-semibold py-3 rounded-lg hover:bg-cyan-700 transition-colors cursor-pointer"
 				>
 					Edit Profile
 				</button>
@@ -172,9 +172,9 @@ const DashboardNav: FC<DashboardNavProps> = ({ user }) => {
 					<div
 						key={item.text}
 						onClick={() => handleClick(item.text)}
-						className="flex flex-col items-center justify-center p-4 bg-slate-50 rounded-lg text-center cursor-pointer hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+						className="flex flex-col items-center justify-center p-4 bg-slate-50 rounded-lg text-center cursor-pointer hover:bg-cyan-50 hover:text-cyan-700 transition-colors"
 					>
-						<div className="text-emerald-500 mb-2">{React.cloneElement(item.icon, { size: 32, strokeWidth: 1.5 })}</div>
+						<div className="text-cyan-500 mb-2">{React.cloneElement(item.icon, { size: 32, strokeWidth: 1.5 })}</div>
 						<p className="font-semibold text-sm">{item.text}</p>
 					</div>
 				))}
@@ -212,9 +212,9 @@ const AppointmentCard: FC<AppointmentCardProps> = ({ appointment, isPatientView 
 	}
 
 	return (
-		<div onClick={openAppointment} className="bg-slate-50 p-4 rounded-lg flex items-center justify-between hover:bg-emerald-50 transition-colors cursor-pointer">
+		<div onClick={openAppointment} className="bg-slate-50 p-4 rounded-lg flex items-center justify-between hover:bg-cyan-50 transition-colors cursor-pointer">
 			<div className="flex items-center">
-				<div className="bg-emerald-100 text-emerald-700 p-3 rounded-lg">
+				<div className="bg-cyan-100 text-cyan-700 p-3 rounded-lg">
 					<Calendar size={24} />
 				</div>
 				<div className="ml-4">
@@ -293,7 +293,7 @@ const RecordCard: FC<RecordCardProps> = ({ isPatient, record }) => {
 					href={record.reportUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="flex items-center font-semibold text-emerald-600 hover:text-emerald-800"
+					className="flex items-center font-semibold text-cyan-600 hover:text-cyan-800"
 					onClick={(e) => e.stopPropagation()}
 				>
 					<Download size={18} className="mr-2" />
@@ -403,7 +403,7 @@ const Profile: FC = () => {
 							</div>
 						)}
 
-						<button onClick={handleLogout} className="w-full flex items-center justify-center font-semibold bg-slate-200 text-slate-700 px-6 py-3 rounded-lg hover:bg-rose-500 hover:text-white transition-colors cursor-pointer">
+						<button onClick={handleLogout} className="w-full flex items-center justify-center font-semibold bg-slate-200 text-slate-700 px-6 py-3 rounded-lg hover:bg-cyan-500 hover:text-white transition-colors cursor-pointer">
 							<LogOut className="mr-2" size={20} /> Log Out
 						</button>
 					</aside>

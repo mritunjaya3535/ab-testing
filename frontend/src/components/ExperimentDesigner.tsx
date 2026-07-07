@@ -143,12 +143,12 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
       <div className="flex items-start gap-4">
         <button
           onClick={onBack}
-          className="h-9 w-9 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-500 hover:border-emerald-400 hover:text-emerald-600 transition-all shadow-xs mt-0.5"
+          className="h-9 w-9 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-500 hover:border-cyan-400 hover:text-cyan-600 transition-all shadow-xs mt-0.5"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
         <div>
-          <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-0.5">New Experiment</p>
+          <p className="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-0.5">New Experiment</p>
           <h1 className="text-2xl font-black text-gray-900 tracking-tight">Pre-Registration Setup</h1>
           <p className="text-gray-500 mt-0.5 text-sm">Configure parameters and run power checks before launching.</p>
         </div>
@@ -160,8 +160,8 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
           {/* General Configuration Card */}
           <div className="bg-white border border-gray-200/60 rounded-xl p-6 space-y-5 shadow-sm">
             <div className="border-b border-gray-100 pb-3.5 flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-emerald-50 flex items-center justify-center">
-                <BarChart2 className="h-4 w-4 text-emerald-600" />
+              <div className="h-8 w-8 rounded-lg bg-cyan-50 flex items-center justify-center">
+                <BarChart2 className="h-4 w-4 text-cyan-600" />
               </div>
               <div>
                 <h2 className="text-base font-bold text-gray-900">General Configuration</h2>
@@ -178,7 +178,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="e.g. Checkout Sticky CTA Optimization"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-sm"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all text-sm"
                 />
               </div>
 
@@ -190,7 +190,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   value={hypothesis}
                   onChange={e => setHypothesis(e.target.value)}
                   placeholder="If we [change], then [metric] will improve because..."
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-sm"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all text-sm"
                 />
               </div>
 
@@ -201,7 +201,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   onChange={e => setDescription(e.target.value)}
                   placeholder="Describe variants and variant distribution criteria..."
                   rows={3}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-sm"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all text-sm"
                 />
               </div>
 
@@ -213,7 +213,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                     required
                     value={primaryMetric}
                     onChange={e => setPrimaryMetric(e.target.value)}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-sm"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all text-sm"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -221,7 +221,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   <select
                     value={primaryMetricType}
                     onChange={e => setPrimaryMetricType(e.target.value as any)}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-sm cursor-pointer"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all text-sm cursor-pointer"
                   >
                     <option value="CONVERSION">CONVERSION — Binary (0/1)</option>
                     <option value="CONTINUOUS">CONTINUOUS — Revenue, Latency</option>
@@ -266,7 +266,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                         value={g.name}
                         placeholder="e.g. checkout_latency"
                         onChange={e => updateGuardrail(idx, "name", e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                       />
                     </div>
                     <div className="w-full md:w-36 space-y-1.5">
@@ -274,7 +274,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                       <select
                         value={g.metricType}
                         onChange={e => updateGuardrail(idx, "metricType", e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 cursor-pointer"
+                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer"
                       >
                         <option value="CONVERSION">CONVERSION</option>
                         <option value="CONTINUOUS">CONTINUOUS</option>
@@ -285,7 +285,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                       <select
                         value={g.thresholdOperator}
                         onChange={e => updateGuardrail(idx, "thresholdOperator", e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 cursor-pointer"
+                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer"
                       >
                         <option value="GREATER_THAN">Greater Than</option>
                         <option value="LESS_THAN">Less Than</option>
@@ -305,7 +305,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                     <button
                       type="button"
                       onClick={() => removeGuardrail(idx)}
-                      className="h-9 w-9 flex items-center justify-center bg-rose-50 hover:bg-rose-600 text-rose-500 hover:text-white border border-rose-100 rounded-xl transition-all shrink-0 shadow-3xs"
+                      className="h-9 w-9 flex items-center justify-center bg-cyan-50 hover:bg-cyan-600 text-cyan-500 hover:text-white border border-cyan-100 rounded-xl transition-all shrink-0 shadow-3xs"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -337,7 +337,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   step="any"
                   value={baselineRate}
                   onChange={e => setBaselineRate(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                 />
               </div>
 
@@ -348,7 +348,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   step="any"
                   value={mde}
                   onChange={e => setMde(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   <select
                     value={alpha}
                     onChange={e => setAlpha(parseFloat(e.target.value))}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 cursor-pointer"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer"
                   >
                     <option value="0.01">0.01 — 1%</option>
                     <option value="0.05">0.05 — 5%</option>
@@ -370,7 +370,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   <select
                     value={power}
                     onChange={e => setPower(parseFloat(e.target.value))}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 cursor-pointer"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer"
                   >
                     <option value="0.80">0.80 — 80%</option>
                     <option value="0.90">0.90 — 90%</option>
@@ -385,7 +385,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
                   type="number"
                   value={dailyTraffic}
                   onChange={e => setDailyTraffic(parseInt(e.target.value) || 0)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                 />
               </div>
             </div>
@@ -402,7 +402,7 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
               </div>
               <div className="flex justify-between items-center">
                 <span>Estimated runway</span>
-                <span className={`text-sm font-black ${isUnderpowered ? "text-rose-600" : "text-emerald-700"}`}>
+                <span className={`text-sm font-black ${isUnderpowered ? "text-cyan-600" : "text-cyan-700"}`}>
                   {runwayDays} days
                 </span>
               </div>
@@ -410,9 +410,8 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
               {/* Runway visual bar check */}
               <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden mt-1">
                 <div
-                  className={`h-full rounded-full transition-all ${
-                    isUnderpowered ? "bg-rose-500 animate-pulse" : "bg-emerald-500"
-                  }`}
+                  className={`h-full rounded-full transition-all ${isUnderpowered ? "bg-cyan-500 animate-pulse" : "bg-cyan-500"
+                    }`}
                   style={{ width: `${Math.min(100, (runwayDays / 90) * 100)}%` }}
                 />
               </div>
@@ -421,14 +420,13 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
               </div>
 
               {/* Status Indicator box */}
-              <div className={`rounded-xl p-3.5 flex items-start gap-2.5 border mt-2 ${
-                isUnderpowered
-                  ? "bg-rose-50 border-rose-100 text-rose-800"
-                  : "bg-emerald-50 border-emerald-100 text-emerald-800"
-              }`}>
+              <div className={`rounded-xl p-3.5 flex items-start gap-2.5 border mt-2 ${isUnderpowered
+                ? "bg-cyan-50 border-cyan-100 text-cyan-800"
+                : "bg-cyan-50 border-cyan-100 text-cyan-800"
+                }`}>
                 {isUnderpowered
-                  ? <XCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-500" />
-                  : <CheckCircle className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600" />
+                  ? <XCircle className="h-4 w-4 shrink-0 mt-0.5 text-cyan-500" />
+                  : <CheckCircle className="h-4 w-4 shrink-0 mt-0.5 text-cyan-600" />
                 }
                 <div>
                   <p className="font-bold">
@@ -446,8 +444,8 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
 
             {/* Submission / block indicator error */}
             {validationError && (
-              <div className="p-3.5 bg-rose-50 border border-rose-100 text-rose-700 text-xs font-semibold rounded-xl flex gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-500" />
+              <div className="p-3.5 bg-cyan-50 border border-cyan-100 text-cyan-700 text-xs font-semibold rounded-xl flex gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-cyan-500" />
                 <span>{validationError}</span>
               </div>
             )}
@@ -455,11 +453,10 @@ export default function ExperimentDesigner({ onBack, onSaveSuccess, backendUrl }
             <button
               type="submit"
               disabled={isUnderpowered}
-              className={`w-full py-3 text-sm font-bold rounded-xl transition-all shadow-sm ${
-                isUnderpowered
-                  ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
-                  : "bg-emerald-600 hover:bg-emerald-700 text-white hover:scale-[1.01]"
-              }`}
+              className={`w-full py-3 text-sm font-bold rounded-xl transition-all shadow-sm ${isUnderpowered
+                ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+                : "bg-cyan-600 hover:bg-cyan-700 text-white hover:scale-[1.01]"
+                }`}
             >
               {isUnderpowered ? "Resolve Runway Mismatch First" : "Launch Pre-Registered Experiment"}
             </button>

@@ -14,7 +14,7 @@ const Header = (): JSX.Element => {
 
   useEffect(() => {
     const fetchUser = () => {
-      if(isAuthenticated && userSession) {
+      if (isAuthenticated && userSession) {
         setUser(userSession);
       } else {
         setUser(null);
@@ -33,7 +33,7 @@ const Header = (): JSX.Element => {
               <div className="h-auto w-7 relative">
                 <Image src={'/images/mascot.png'} height={500} width={500} alt='hero' className='h-auto w-7' />
               </div>
-              <span className="ml-2 text-xl font-bold text-emerald-800 tracking-tight">AlphaBeta Spend</span>
+              <span className="ml-2 text-xl font-bold text-cyan-800 tracking-tight">AlphaBeta Spend</span>
             </Link>
           </div>
 
@@ -41,11 +41,11 @@ const Header = (): JSX.Element => {
           <div className="flex items-center justify-end flex-1">
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-4 mr-4">
-              <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100/80 px-2.5 py-1 rounded-full uppercase tracking-wider">
+              <span className="text-xs font-semibold text-cyan-600 bg-cyan-50 border border-cyan-100/80 px-2.5 py-1 rounded-full uppercase tracking-wider">
                 Experimentation Engine
               </span>
             </nav>
- 
+
             {/* Auth/Profile Buttons - Desktop */}
             <div className="hidden lg:flex items-center space-x-2">
               <span className="text-xs text-gray-400 font-medium">v1.2.0</span>

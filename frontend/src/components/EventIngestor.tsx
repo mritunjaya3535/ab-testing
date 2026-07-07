@@ -128,21 +128,20 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
     <div className="space-y-6 animate-fade-in text-gray-800">
       {/* Page Header */}
       <div>
-        <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-0.5">Pipeline</p>
+        <p className="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-0.5">Pipeline</p>
         <h1 className="text-2xl font-black text-gray-900 tracking-tight">Data Ingestion</h1>
         <p className="text-gray-500 mt-0.5 text-sm">Ingest raw events, upload CSV logs, or trigger a full case study simulation.</p>
       </div>
 
       {/* Status Banner */}
       {statusMsg && (
-        <div className={`p-4 rounded-xl flex items-start gap-3 animate-slide-up border ${
-          isError
-            ? "bg-rose-50 border-rose-100 text-rose-800"
-            : "bg-emerald-50 border-emerald-100 text-emerald-800"
-        }`}>
+        <div className={`p-4 rounded-xl flex items-start gap-3 animate-slide-up border ${isError
+          ? "bg-cyan-50 border-cyan-100 text-cyan-800"
+          : "bg-cyan-50 border-cyan-100 text-cyan-800"
+          }`}>
           {isError
-            ? <AlertTriangle className="h-5 w-5 shrink-0 text-rose-500 mt-0.5" />
-            : <CheckCircle className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
+            ? <AlertTriangle className="h-5 w-5 shrink-0 text-cyan-500 mt-0.5" />
+            : <CheckCircle className="h-5 w-5 shrink-0 text-cyan-600 mt-0.5" />
           }
           <p className="text-sm font-semibold">{statusMsg}</p>
         </div>
@@ -186,11 +185,10 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
           <button
             onClick={runSimulation}
             disabled={simulating}
-            className={`w-full flex items-center justify-center gap-2 py-3 text-sm font-bold rounded-xl transition-all shadow-sm ${
-              simulating
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
-                : "bg-amber-500 hover:bg-amber-600 text-white hover:scale-[1.01]"
-            }`}
+            className={`w-full flex items-center justify-center gap-2 py-3 text-sm font-bold rounded-xl transition-all shadow-sm ${simulating
+              ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
+              : "bg-amber-500 hover:bg-amber-600 text-white hover:scale-[1.01]"
+              }`}
           >
             <Database className="h-4 w-4" />
             {simulating ? "Seeding 235K+ Events..." : "Run Case Study Simulation"}
@@ -200,8 +198,8 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
         {/* Card 2: Batch CSV Upload */}
         <div className="bg-white border border-gray-200/60 rounded-xl p-6 space-y-4 shadow-sm">
           <div className="border-b border-gray-100 pb-3 flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-indigo-50 flex items-center justify-center">
-              <FilePlus className="h-4 w-4 text-indigo-600" />
+            <div className="h-8 w-8 rounded-lg bg-cyan-50 flex items-center justify-center">
+              <FilePlus className="h-4 w-4 text-cyan-600" />
             </div>
             <div>
               <h2 className="text-base font-bold text-gray-900">Batch CSV / JSON Upload</h2>
@@ -215,7 +213,7 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
               <select
                 value={selectedExpId}
                 onChange={e => setSelectedExpId(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 text-gray-800 text-xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white outline-none cursor-pointer"
+                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 text-gray-800 text-xs focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white outline-none cursor-pointer"
               >
                 <option value="">— From file's experimentId field —</option>
                 {experiments.map(e => (
@@ -229,13 +227,12 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
               onDragOver={e => { e.preventDefault(); setDragOver(true) }}
               onDragLeave={() => setDragOver(false)}
               onDrop={e => { e.preventDefault(); setDragOver(false); if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]) }}
-              className={`relative rounded-xl border-2 border-dashed h-36 flex flex-col items-center justify-center cursor-pointer transition-all ${
-                dragOver
-                  ? "border-emerald-400 bg-emerald-50"
-                  : file
-                  ? "border-emerald-300 bg-emerald-50/40"
+              className={`relative rounded-xl border-2 border-dashed h-36 flex flex-col items-center justify-center cursor-pointer transition-all ${dragOver
+                ? "border-cyan-400 bg-cyan-50"
+                : file
+                  ? "border-cyan-300 bg-cyan-50/40"
                   : "border-gray-200 bg-gray-50/50 hover:border-gray-300 hover:bg-gray-50"
-              }`}
+                }`}
             >
               <input
                 type="file"
@@ -243,8 +240,8 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
                 onChange={e => { if (e.target.files?.[0]) setFile(e.target.files[0]) }}
                 className="absolute inset-0 opacity-0 cursor-pointer"
               />
-              <UploadCloud className={`h-8 w-8 mb-2 transition-colors ${file ? "text-emerald-500" : "text-gray-300"}`} />
-              <p className={`text-xs font-semibold ${file ? "text-emerald-700" : "text-gray-500"}`}>
+              <UploadCloud className={`h-8 w-8 mb-2 transition-colors ${file ? "text-cyan-500" : "text-gray-300"}`} />
+              <p className={`text-xs font-semibold ${file ? "text-cyan-700" : "text-gray-500"}`}>
                 {file ? file.name : "Drag & drop or click to browse"}
               </p>
               <p className="text-[10px] text-gray-400 mt-0.5 font-normal">Supports .csv and .json</p>
@@ -258,11 +255,10 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
             <button
               type="submit"
               disabled={uploading || !file}
-              className={`w-full py-2.5 text-sm font-bold rounded-xl transition-all shadow-sm ${
-                uploading || !file
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
-                  : "bg-emerald-600 hover:bg-emerald-700 text-white hover:scale-[1.01]"
-              }`}
+              className={`w-full py-2.5 text-sm font-bold rounded-xl transition-all shadow-sm ${uploading || !file
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
+                : "bg-cyan-600 hover:bg-cyan-700 text-white hover:scale-[1.01]"
+                }`}
             >
               {uploading ? "Ingesting..." : "Upload & Ingest File"}
             </button>
@@ -272,8 +268,8 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
         {/* Card 3: Single Event Stream */}
         <div className="bg-white border border-gray-200/60 rounded-xl p-6 space-y-4 shadow-sm">
           <div className="border-b border-gray-100 pb-3 flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-emerald-50 flex items-center justify-center">
-              <Send className="h-4 w-4 text-emerald-600" />
+            <div className="h-8 w-8 rounded-lg bg-cyan-50 flex items-center justify-center">
+              <Send className="h-4 w-4 text-cyan-600" />
             </div>
             <div>
               <h2 className="text-base font-bold text-gray-900">Stream Single Event</h2>
@@ -290,7 +286,7 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
                   required
                   value={userId}
                   onChange={e => setUserId(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white outline-none"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white outline-none"
                 />
               </div>
               <div className="space-y-1">
@@ -298,7 +294,7 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
                 <select
                   value={variant}
                   onChange={e => setVariant(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white outline-none cursor-pointer"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white outline-none cursor-pointer"
                 >
                   <option value="CONTROL">CONTROL</option>
                   <option value="TREATMENT">TREATMENT</option>
@@ -314,7 +310,7 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
                   required
                   value={metricName}
                   onChange={e => setMetricName(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white outline-none"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white outline-none"
                 />
               </div>
               <div className="space-y-1">
@@ -325,7 +321,7 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
                   required
                   value={value}
                   onChange={e => setValue(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white outline-none"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-gray-905 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white outline-none"
                 />
               </div>
             </div>
@@ -335,7 +331,7 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
               <select
                 value={selectedExpId}
                 onChange={e => setSelectedExpId(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-805 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white outline-none cursor-pointer"
+                className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-805 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white outline-none cursor-pointer"
               >
                 {experiments.map(e => (
                   <option key={e.id} value={e.id}>{e.name} · {e.id.substring(0, 8)}…</option>
@@ -345,13 +341,13 @@ export default function EventIngestor({ backendUrl, onSimulationComplete }: Even
 
             <button
               type="submit"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg py-2.5 w-full flex items-center justify-center gap-1.5 transition-all shadow-2xs hover:scale-[1.01] mt-2"
+              className="bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-lg py-2.5 w-full flex items-center justify-center gap-1.5 transition-all shadow-2xs hover:scale-[1.01] mt-2"
             >
               <Send className="h-3.5 w-3.5" /> Stream Event
             </button>
           </form>
 
-          <div className="bg-emerald-50/60 border border-emerald-100 rounded-xl px-4 py-3 text-[11px] text-emerald-700 font-normal leading-relaxed">
+          <div className="bg-cyan-50/60 border border-cyan-100 rounded-xl px-4 py-3 text-[11px] text-cyan-700 font-normal leading-relaxed">
             <p className="font-bold mb-0.5">Real-time streaming</p>
             <p className="opacity-90">
               Events are immediately processed by the ingestion engine and available for sequential analysis within seconds.

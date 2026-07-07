@@ -162,27 +162,27 @@ const DoctorRegistration = (): JSX.Element => {
                             <Image src={'/images/mascot.png'} height={500} width={500} alt='hero' className='h-auto w-15' />
                         </div>
                     </div>
-                    <h1 className="text-3xl font-bold text-emerald-900 mb-3 tracking-tight">Doctor Registration</h1>
-                    <p className="text-emerald-800/80 text-lg">Join our healthcare platform and connect with patients</p>
+                    <h1 className="text-3xl font-bold text-cyan-900 mb-3 tracking-tight">Doctor Registration</h1>
+                    <p className="text-cyan-800/80 text-lg">Join our healthcare platform and connect with patients</p>
                 </div>
 
                 <form
                     onSubmit={handleSubmit}
-                    className="bg-white rounded-2xl p-6 md:p-8 shadow-xl shadow-emerald-500/10 border border-emerald-100"
+                    className="bg-white rounded-2xl p-6 md:p-8 shadow-xl shadow-cyan-500/10 border border-cyan-100"
                 >
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                         <div className="space-y-6">
                             {/* Medical Specialty Select */}
                             <div>
-                                <label htmlFor="specialty" className="block text-sm font-semibold text-emerald-900 mb-2">Medical Specialty *</label>
+                                <label htmlFor="specialty" className="block text-sm font-semibold text-cyan-900 mb-2">Medical Specialty *</label>
                                 <select
                                     name="specialty"
                                     id="specialty"
                                     value={formData.specialty}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     required
                                 >
                                     <option value="">Select your specialty</option>
@@ -194,7 +194,7 @@ const DoctorRegistration = (): JSX.Element => {
 
                             {/* Qualifications Input */}
                             <div>
-                                <label htmlFor="qualifications" className="block text-sm font-semibold text-emerald-900 mb-2">Qualifications (e.g., MBBS, MD) *</label>
+                                <label htmlFor="qualifications" className="block text-sm font-semibold text-cyan-900 mb-2">Qualifications (e.g., MBBS, MD) *</label>
                                 <input
                                     type="text"
                                     name="qualifications"
@@ -202,7 +202,7 @@ const DoctorRegistration = (): JSX.Element => {
                                     value={formData.qualifications}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="MBBS, MD (Medicine)"
                                     required
                                 />
@@ -210,7 +210,7 @@ const DoctorRegistration = (): JSX.Element => {
 
                             {/* Experience Input */}
                             <div>
-                                <label htmlFor="experience" className="block text-sm font-semibold text-emerald-900 mb-2">Years of Experience *</label>
+                                <label htmlFor="experience" className="block text-sm font-semibold text-cyan-900 mb-2">Years of Experience *</label>
                                 <input
                                     type="number"
                                     name="experience"
@@ -218,7 +218,7 @@ const DoctorRegistration = (): JSX.Element => {
                                     value={formData.experience.toString()}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="15"
                                     required
                                 />
@@ -226,7 +226,7 @@ const DoctorRegistration = (): JSX.Element => {
 
                             {/* Phone Input */}
                             <div>
-                                <label htmlFor="phone" className="block text-sm font-semibold text-emerald-900 mb-2">Contact Phone Number *</label>
+                                <label htmlFor="phone" className="block text-sm font-semibold text-cyan-900 mb-2">Contact Phone Number *</label>
                                 <input
                                     type="tel"
                                     name="phone"
@@ -234,7 +234,7 @@ const DoctorRegistration = (): JSX.Element => {
                                     value={formData.phone}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="+1 555 123 4567"
                                     required
                                 />
@@ -245,9 +245,9 @@ const DoctorRegistration = (): JSX.Element => {
 
                             {/* Profile Image Upload */}
                             <div>
-                                <label className="block text-sm font-semibold text-emerald-900 mb-2">Profile Image</label>
+                                <label className="block text-sm font-semibold text-cyan-900 mb-2">Profile Image</label>
                                 <div
-                                    className="border-2 border-dashed border-emerald-500 rounded-xl p-8 text-center cursor-pointer bg-green-50 hover:bg-green-100"
+                                    className="border-2 border-dashed border-cyan-500 rounded-xl p-8 text-center cursor-pointer bg-green-50 hover:bg-green-100"
                                     onClick={() => {
                                         const input = document.getElementById('image-input');
                                         if (input) input.click();
@@ -264,13 +264,13 @@ const DoctorRegistration = (): JSX.Element => {
                                         <img
                                             src={imagePreview}
                                             alt="Preview"
-                                            className="w-28 h-28 rounded-full object-cover border-4 border-emerald-500 mx-auto"
+                                            className="w-28 h-28 rounded-full object-cover border-4 border-cyan-500 mx-auto"
                                         />
                                     ) : (
                                         <div className="py-4">
                                             <div className="text-4xl mb-4">📷</div>
-                                            <p className="text-emerald-800 font-medium">Click to upload profile image</p>
-                                            <p className="text-sm text-emerald-600 mt-2">PNG, JPG up to 5MB</p>
+                                            <p className="text-cyan-800 font-medium">Click to upload profile image</p>
+                                            <p className="text-sm text-cyan-600 mt-2">PNG, JPG up to 5MB</p>
                                         </div>
                                     )}
                                 </div>
@@ -278,7 +278,7 @@ const DoctorRegistration = (): JSX.Element => {
 
                             {/* Address Input */}
                             <div>
-                                <label htmlFor="address" className="block text-sm font-semibold text-emerald-900 mb-2">Clinic/Practice Address *</label>
+                                <label htmlFor="address" className="block text-sm font-semibold text-cyan-900 mb-2">Clinic/Practice Address *</label>
                                 <input
                                     type="text"
                                     name="address"
@@ -286,7 +286,7 @@ const DoctorRegistration = (): JSX.Element => {
                                     value={formData.address}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="123 Health Blvd, City, Country"
                                     required
                                 />
@@ -295,7 +295,7 @@ const DoctorRegistration = (): JSX.Element => {
                             <div className="grid grid-cols-2 gap-4">
                                 {/* Latitude Input */}
                                 <div>
-                                    <label htmlFor="lat" className="block text-sm font-semibold text-emerald-900 mb-2">Latitude (Map Location) *</label>
+                                    <label htmlFor="lat" className="block text-sm font-semibold text-cyan-900 mb-2">Latitude (Map Location) *</label>
                                     <input
                                         type="number"
                                         name="lat"
@@ -303,7 +303,7 @@ const DoctorRegistration = (): JSX.Element => {
                                         value={formData.lat.toString()}
                                         onChange={handleInputChange}
                                         className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                            focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                            focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                         placeholder="34.0522"
                                         required
                                     />
@@ -311,7 +311,7 @@ const DoctorRegistration = (): JSX.Element => {
 
                                 {/* Longitude Input */}
                                 <div>
-                                    <label htmlFor="lng" className="block text-sm font-semibold text-emerald-900 mb-2">Longitude (Map Location) *</label>
+                                    <label htmlFor="lng" className="block text-sm font-semibold text-cyan-900 mb-2">Longitude (Map Location) *</label>
                                     <input
                                         type="number"
                                         name="lng"
@@ -319,7 +319,7 @@ const DoctorRegistration = (): JSX.Element => {
                                         value={formData.lng.toString()}
                                         onChange={handleInputChange}
                                         className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                            focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                            focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                         placeholder="-118.2437"
                                         required
                                     />
@@ -330,10 +330,10 @@ const DoctorRegistration = (): JSX.Element => {
 
                     <div className="mt-8 space-y-8">
                         <div>
-                            <label className="block text-sm font-semibold text-emerald-900 mb-3">Days of Availability *</label>
+                            <label className="block text-sm font-semibold text-cyan-900 mb-3">Days of Availability *</label>
                             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-3">
                                 {daysOfWeek.map(day => (
-                                    <label key={day} className={`flex items-center justify-center space-x-2 cursor-pointer p-2 rounded-lg border transition-colors ${formData.availability.includes(day) ? 'bg-emerald-100 border-emerald-500 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-green-50'}`}>
+                                    <label key={day} className={`flex items-center justify-center space-x-2 cursor-pointer p-2 rounded-lg border transition-colors ${formData.availability.includes(day) ? 'bg-cyan-100 border-cyan-500 text-cyan-800' : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-green-50'}`}>
                                         <input
                                             type="checkbox"
                                             name="availability"
@@ -349,10 +349,10 @@ const DoctorRegistration = (): JSX.Element => {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-emerald-900 mb-3">Available Time Slots *</label>
+                            <label className="block text-sm font-semibold text-cyan-900 mb-3">Available Time Slots *</label>
                             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
                                 {timeSlotsAvailable.map(timeSlot => (
-                                    <label key={timeSlot} className={`flex items-center justify-center space-x-2 cursor-pointer p-2 rounded-lg border transition-colors ${formData.timeSlots.includes(timeSlot) ? 'bg-emerald-100 border-emerald-500 text-emerald-800' : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-green-50'}`}>
+                                    <label key={timeSlot} className={`flex items-center justify-center space-x-2 cursor-pointer p-2 rounded-lg border transition-colors ${formData.timeSlots.includes(timeSlot) ? 'bg-cyan-100 border-cyan-500 text-cyan-800' : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-green-50'}`}>
                                         <input
                                             type="checkbox"
                                             name="timeSlots"
@@ -371,13 +371,13 @@ const DoctorRegistration = (): JSX.Element => {
                     <div className="text-center mt-10">
                         <button
                             type="submit"
-                            className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 
+                            className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 
                 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 
-                hover:shadow-xl hover:shadow-emerald-500/25 focus:outline-none focus:ring-4 focus:ring-emerald-500/50 cursor-pointer"
+                hover:shadow-xl hover:shadow-cyan-500/25 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 cursor-pointer"
                         >
                             Complete Registration
                         </button>
-                        <p className="text-sm text-emerald-600/70 mt-4">
+                        <p className="text-sm text-cyan-600/70 mt-4">
                             By registering, you agree to our Terms of Service and Privacy Policy
                         </p>
                     </div>

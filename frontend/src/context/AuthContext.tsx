@@ -40,11 +40,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 else if (user.role === "VIEWER") mappedRole = "Patient";
 
                 const userDetails: UserSession = {
-                    email: user.username + "@wellnest.com",
+                    email: user.email || (user.username + "@wellnest.com"),
                     name: user.username,
                     role: mappedRole,
-                    token: "mock-jwt-token",
-                    profile: "/images/user-default.png"
+                    token: user.verificationToken || "mock-jwt-token",
+                    profile: user.profile || "/images/user-default.png"
                 };
 
                 setUserSession(userDetails);
@@ -70,11 +70,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 else if (user.role === "OWNER") mappedRole = "Doctor";
 
                 const userDetails: UserSession = {
-                    email: user.username + "@wellnest.com",
+                    email: user.email || (user.username + "@wellnest.com"),
                     name: user.username,
                     role: mappedRole,
-                    token: "mock-jwt-token",
-                    profile: "/images/user-default.png"
+                    token: user.verificationToken || "mock-jwt-token",
+                    profile: user.profile || "/images/user-default.png"
                 };
 
                 setUserSession(userDetails);

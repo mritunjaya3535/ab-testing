@@ -198,15 +198,15 @@ export default function AdminDashboard() {
                 <h1 className="text-3xl font-bold text-slate-900">Admin Dashboard</h1>
                 <p className="text-slate-600">Manage doctor profiles and view overall hospital appointments.</p>
               </div>
-              <button onClick={() => { logout(); router.replace('/login'); }} className="flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition">
+              <button onClick={() => { logout(); router.replace('/login'); }} className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition">
                 <LogOut size={18} /> Logout
               </button>
             </div>
 
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-              <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-emerald-500 flex items-center gap-4">
-                <div className="p-3 bg-emerald-100 rounded-xl text-emerald-700">
+              <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-cyan-500 flex items-center gap-4">
+                <div className="p-3 bg-cyan-100 rounded-xl text-cyan-700">
                   <Users size={28} />
                 </div>
                 <div>
@@ -215,8 +215,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-emerald-500 flex items-center gap-4">
-                <div className="p-3 bg-emerald-100 rounded-xl text-emerald-700">
+              <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-cyan-500 flex items-center gap-4">
+                <div className="p-3 bg-cyan-100 rounded-xl text-cyan-700">
                   <UserPlus size={28} />
                 </div>
                 <div>
@@ -225,8 +225,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-emerald-500 flex items-center gap-4">
-                <div className="p-3 bg-emerald-100 rounded-xl text-emerald-700">
+              <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-cyan-500 flex items-center gap-4">
+                <div className="p-3 bg-cyan-100 rounded-xl text-cyan-700">
                   <Calendar size={28} />
                 </div>
                 <div>
@@ -242,7 +242,7 @@ export default function AdminDashboard() {
                 <h2 className="text-2xl font-bold text-slate-900">Doctor Profiles</h2>
                 <button
                   onClick={() => { setShowAddDoc(!showAddDoc); setEditingDoc(null); }}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition flex items-center gap-2"
+                  className="bg-cyan-600 hover:bg-cyan-700 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition flex items-center gap-2"
                 >
                   <Plus size={18} /> Add Doctor
                 </button>
@@ -400,7 +400,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <button type="submit" className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition">
+                    <button type="submit" className="flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition">
                       <Save size={16} /> Save
                     </button>
                     <button type="button" onClick={() => { setShowAddDoc(false); setEditingDoc(null); }} className="flex items-center gap-2 bg-slate-300 hover:bg-slate-400 text-slate-700 font-semibold px-4 py-2 rounded-lg cursor-pointer transition">
@@ -429,7 +429,7 @@ export default function AdminDashboard() {
                       <tr key={doc.id} className="border-b border-slate-100 hover:bg-slate-50/50">
                         <td className="py-4 px-4 font-bold">{doc.name}</td>
                         <td className="py-4 px-4 text-slate-600">{doc.email}</td>
-                        <td className="py-4 px-4 text-emerald-700 font-semibold">{doc.specialty}</td>
+                        <td className="py-4 px-4 text-cyan-700 font-semibold">{doc.specialty}</td>
                         <td className="py-4 px-4 text-slate-600 flex items-center gap-1 mt-2">
                           <Clock size={14} /> {doc.workingHours?.start} - {doc.workingHours?.end}
                         </td>
@@ -438,7 +438,7 @@ export default function AdminDashboard() {
                           {doc.leaveDays?.length ? doc.leaveDays.map((d: any) => new Date(d).toLocaleDateString()).join(", ") : "None"}
                         </td>
                         <td className="py-4 px-4 text-center">
-                          <button onClick={() => startEdit(doc)} className="text-emerald-600 hover:text-emerald-800 p-1.5 rounded-lg hover:bg-emerald-50 cursor-pointer transition">
+                          <button onClick={() => startEdit(doc)} className="text-cyan-600 hover:text-cyan-800 p-1.5 rounded-lg hover:bg-cyan-50 cursor-pointer transition">
                             <Edit size={18} />
                           </button>
                         </td>
@@ -458,10 +458,10 @@ export default function AdminDashboard() {
                     <div key={i} className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
                       <div>
                         <div className="flex gap-2 items-center">
-                          <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${appt.status === "booked" ? "bg-emerald-100 text-emerald-800" :
-                              appt.status === "rescheduled" ? "bg-amber-100 text-amber-800" :
-                                appt.status === "cancelled" ? "bg-rose-100 text-rose-800" :
-                                  "bg-slate-200 text-slate-800"
+                          <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${appt.status === "booked" ? "bg-cyan-100 text-cyan-800" :
+                            appt.status === "rescheduled" ? "bg-amber-100 text-amber-800" :
+                              appt.status === "cancelled" ? "bg-cyan-100 text-cyan-800" :
+                                "bg-slate-200 text-slate-800"
                             }`}>
                             {appt.status.toUpperCase()}
                           </span>

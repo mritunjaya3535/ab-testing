@@ -113,20 +113,20 @@ const PatientRegistration = (): JSX.Element => {
                             <Image src={'/images/mascot.png'} height={500} width={500} alt='hero' className='h-auto w-15' />
                         </div>
                     </div>
-                    <h1 className="text-3xl font-bold text-emerald-900 mb-3 tracking-tight">Patient Registration</h1>
-                    <p className="text-emerald-800/80 text-lg">Tell us a little about yourself to complete your profile</p>
+                    <h1 className="text-3xl font-bold text-cyan-900 mb-3 tracking-tight">Patient Registration</h1>
+                    <p className="text-cyan-800/80 text-lg">Tell us a little about yourself to complete your profile</p>
                 </div>
 
                 <form
                     onSubmit={handleSubmit}
-                    className="bg-white rounded-2xl p-6 md:p-8 shadow-xl shadow-emerald-500/10 border border-emerald-100"
+                    className="bg-white rounded-2xl p-6 md:p-8 shadow-xl shadow-cyan-500/10 border border-cyan-100"
                 >
                     <div className="grid grid-cols-1 gap-8">
                         <div className="space-y-6">
 
                             {/* Age Input */}
                             <div>
-                                <label htmlFor="age" className="block text-sm font-semibold text-emerald-900 mb-2">Your Age *</label>
+                                <label htmlFor="age" className="block text-sm font-semibold text-cyan-900 mb-2">Your Age *</label>
                                 <input
                                     type="number"
                                     name="age"
@@ -134,7 +134,7 @@ const PatientRegistration = (): JSX.Element => {
                                     value={formData.age.toString()}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="30"
                                     required
                                 />
@@ -142,7 +142,7 @@ const PatientRegistration = (): JSX.Element => {
 
                             {/* Phone Input */}
                             <div>
-                                <label htmlFor="phone" className="block text-sm font-semibold text-emerald-900 mb-2">Contact Phone Number *</label>
+                                <label htmlFor="phone" className="block text-sm font-semibold text-cyan-900 mb-2">Contact Phone Number *</label>
                                 <input
                                     type="tel"
                                     name="phone"
@@ -150,7 +150,7 @@ const PatientRegistration = (): JSX.Element => {
                                     value={formData.phone}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="+1 555 123 4567"
                                     required
                                 />
@@ -158,7 +158,7 @@ const PatientRegistration = (): JSX.Element => {
 
                             {/* Address Input */}
                             <div>
-                                <label htmlFor="address" className="block text-sm font-semibold text-emerald-900 mb-2">Current Address *</label>
+                                <label htmlFor="address" className="block text-sm font-semibold text-cyan-900 mb-2">Current Address *</label>
                                 <input
                                     type="text"
                                     name="address"
@@ -166,7 +166,7 @@ const PatientRegistration = (): JSX.Element => {
                                     value={formData.address}
                                     onChange={handleInputChange}
                                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-900 bg-gray-50 
-                                        focus:outline-none focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/10"
+                                        focus:outline-none focus:border-cyan-500 focus:bg-white focus:shadow-lg focus:shadow-cyan-500/10"
                                     placeholder="123 Main Street, City, Country"
                                     required
                                 />
@@ -174,9 +174,9 @@ const PatientRegistration = (): JSX.Element => {
 
                             {/* Profile Image Upload */}
                             <div>
-                                <label className="block text-sm font-semibold text-emerald-900 mb-2">Profile Image</label>
+                                <label className="block text-sm font-semibold text-cyan-900 mb-2">Profile Image</label>
                                 <div
-                                    className="border-2 border-dashed border-emerald-500 rounded-xl p-8 text-center cursor-pointer bg-green-50 hover:bg-green-100"
+                                    className="border-2 border-dashed border-cyan-500 rounded-xl p-8 text-center cursor-pointer bg-green-50 hover:bg-green-100"
                                     onClick={() => {
                                         const input = document.getElementById('image-input');
                                         if (input) input.click();
@@ -193,13 +193,13 @@ const PatientRegistration = (): JSX.Element => {
                                         <img
                                             src={imagePreview || (typeof formData.profileUrl === 'string' ? formData.profileUrl : '')}
                                             alt="Preview"
-                                            className="w-28 h-28 rounded-full object-cover border-4 border-emerald-500 mx-auto"
+                                            className="w-28 h-28 rounded-full object-cover border-4 border-cyan-500 mx-auto"
                                         />
                                     ) : (
                                         <div className="py-4">
                                             <div className="text-4xl mb-4">📷</div>
-                                            <p className="text-emerald-800 font-medium">Click to upload profile image</p>
-                                            <p className="text-sm text-emerald-600 mt-2">PNG, JPG up to 5MB (Optional)</p>
+                                            <p className="text-cyan-800 font-medium">Click to upload profile image</p>
+                                            <p className="text-sm text-cyan-600 mt-2">PNG, JPG up to 5MB (Optional)</p>
                                         </div>
                                     )}
                                 </div>
@@ -212,10 +212,10 @@ const PatientRegistration = (): JSX.Element => {
                                     name="isPhoneVerified"
                                     checked={formData.isPhoneVerified}
                                     onChange={handleInputChange}
-                                    className="h-5 w-5 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500"
+                                    className="h-5 w-5 text-cyan-600 border-gray-300 rounded focus:ring-cyan-500"
                                     id="isPhoneVerified"
                                 />
-                                <label htmlFor="isPhoneVerified" className="text-sm font-medium text-emerald-900 cursor-pointer">
+                                <label htmlFor="isPhoneVerified" className="text-sm font-medium text-cyan-900 cursor-pointer">
                                     I confirm my phone number is verified (e.g., via SMS code)
                                 </label>
                             </div>
@@ -225,13 +225,13 @@ const PatientRegistration = (): JSX.Element => {
                     <div className="text-center mt-10">
                         <button
                             type="submit"
-                            className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 
+                            className="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 
                 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 
-                hover:shadow-xl hover:shadow-emerald-500/25 focus:outline-none focus:ring-4 focus:ring-emerald-500/50 cursor-pointer"
+                hover:shadow-xl hover:shadow-cyan-500/25 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 cursor-pointer"
                         >
                             Complete Profile
                         </button>
-                        <p className="text-sm text-emerald-600/70 mt-4">
+                        <p className="text-sm text-cyan-600/70 mt-4">
                             By completing your profile, you agree to our Terms of Service and Privacy Policy
                         </p>
                     </div>

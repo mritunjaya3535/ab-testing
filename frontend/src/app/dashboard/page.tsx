@@ -121,13 +121,13 @@ export default function DashboardRoute(): JSX.Element {
                     className={`
                       flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap
                       ${active
-                        ? "bg-white text-emerald-800 shadow-xs border border-gray-200/40"
-                        : "text-gray-500 hover:text-emerald-800 hover:bg-white/50"
+                        ? "bg-white text-cyan-800 shadow-xs border border-gray-200/40"
+                        : "text-gray-500 hover:text-cyan-800 hover:bg-white/50"
                       }
                       ${disabled ? "opacity-45 cursor-not-allowed" : ""}
                     `}
                   >
-                    <Icon className={`h-3.5 w-3.5 ${active ? "text-emerald-600" : ""}`} />
+                    <Icon className={`h-3.5 w-3.5 ${active ? "text-cyan-600" : ""}`} />
                     {tab.label}
                   </button>
                 );
@@ -138,11 +138,11 @@ export default function DashboardRoute(): JSX.Element {
             <div className="flex items-center gap-4 w-full sm:w-auto justify-end">
               <div className="hidden lg:flex items-center gap-3.5 text-[10px] font-bold">
                 <span className="flex items-center gap-1.5 text-gray-500">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
                   Mongo: Active
                 </span>
                 <span className="flex items-center gap-1.5 text-gray-500">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="h-2 w-2 rounded-full bg-cyan-500" />
                   API: port 8081
                 </span>
               </div>
@@ -151,17 +151,17 @@ export default function DashboardRoute(): JSX.Element {
 
               {/* Active User display */}
               <div className="flex items-center gap-2">
-                <div className="h-7 w-7 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0 border border-emerald-100">
-                  <Users className="h-3.5 w-3.5 text-emerald-600" />
+                <div className="h-7 w-7 rounded-xl bg-cyan-50 flex items-center justify-center shrink-0 border border-cyan-100">
+                  <Users className="h-3.5 w-3.5 text-cyan-600" />
                 </div>
                 <span className="text-gray-700 text-xs font-bold">
                   {username}
                 </span>
               </div>
 
-              <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider border ${userRole === "OWNER" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                  userRole === "ADMIN" ? "bg-teal-50 text-teal-700 border-teal-200" :
-                    "bg-gray-50 text-gray-500 border-gray-200"
+              <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider border ${userRole === "OWNER" ? "bg-cyan-50 text-cyan-700 border-cyan-200" :
+                userRole === "ADMIN" ? "bg-teal-50 text-teal-700 border-teal-200" :
+                  "bg-gray-50 text-gray-500 border-gray-200"
                 }`}>
                 {userRole}
               </span>
@@ -171,7 +171,7 @@ export default function DashboardRoute(): JSX.Element {
                   logout();
                   router.replace("/login");
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 transition-all border border-rose-200/50 cursor-pointer shadow-3xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-50 hover:bg-cyan-100 text-cyan-700 hover:text-cyan-800 transition-all border border-cyan-200/50 cursor-pointer shadow-3xs"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Logout
@@ -271,8 +271,8 @@ export default function DashboardRoute(): JSX.Element {
                               </td>
                               <td className="py-4 px-6">
                                 <span className={`inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded ${log.srmDetected
-                                    ? "bg-rose-50 text-rose-700 border border-rose-100"
-                                    : "bg-emerald-50 text-emerald-700 border border-emerald-100"
+                                  ? "bg-cyan-50 text-cyan-700 border border-cyan-100"
+                                  : "bg-cyan-50 text-cyan-700 border border-cyan-100"
                                   }`}>
                                   {log.srmDetected ? "⚠️ SRM Detected" : "✓ Nominal"} · p={log.srmPValue ? log.srmPValue.toFixed(4) : "N/A"}
                                 </span>

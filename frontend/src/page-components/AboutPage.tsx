@@ -48,14 +48,14 @@ const AboutPage = (): JSX.Element => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-emerald-50/30 pt-15">
+    <div className="min-h-screen bg-gradient-to-b from-white to-cyan-50/30 pt-15">
       {/* Hero Section */}
-      <div className="relative bg-emerald-600 text-white py-20">
+      <div className="relative bg-cyan-600 text-white py-20">
         <div className="absolute inset-0 bg-[url('/images/pattern.svg')] opacity-10"></div>
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-5xl font-bold mb-6">About AlphaBeta Spend</h1>
-            <p className="text-xl text-emerald-50">
+            <p className="text-xl text-cyan-50">
               Providing mathematically rigorous A/B testing, variance reduction, and automated decision-making.
             </p>
           </div>
@@ -80,15 +80,15 @@ const AboutPage = (): JSX.Element => {
             </p>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <CheckCircleIcon className="w-6 h-6 text-emerald-600 mt-1" />
+                <CheckCircleIcon className="w-6 h-6 text-cyan-600 mt-1" />
                 <p className="text-gray-600">Statistically sound decision framework</p>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircleIcon className="w-6 h-6 text-emerald-600 mt-1" />
+                <CheckCircleIcon className="w-6 h-6 text-cyan-600 mt-1" />
                 <p className="text-gray-600">Built-in SRM (Sample Ratio Mismatch) warning systems</p>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircleIcon className="w-6 h-6 text-emerald-600 mt-1" />
+                <CheckCircleIcon className="w-6 h-6 text-cyan-600 mt-1" />
                 <p className="text-gray-600">CUPED variance reduction for rapid iteration</p>
               </div>
             </div>
@@ -109,7 +109,7 @@ const AboutPage = (): JSX.Element => {
             const Icon = value.icon;
             return (
               <div key={value.id} className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <Icon className="w-12 h-12 text-emerald-600 mb-4" />
+                <Icon className="w-12 h-12 text-cyan-600 mb-4" />
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">{value.title}</h3>
                 <p className="text-gray-600">{value.desc}</p>
               </div>
@@ -137,7 +137,7 @@ const AboutPage = (): JSX.Element => {
                     className="h-15 w-15 rounded-full mr-4 object-cover"
                   />
                   <div>
-                    <h3 className="text-lg font-semibold text-emerald-900">{testimonial.name}</h3>
+                    <h3 className="text-lg font-semibold text-cyan-900">{testimonial.name}</h3>
                     <p className="text-sm text-gray-500">{testimonial.status}</p>
                   </div>
                 </div>
@@ -155,13 +155,13 @@ const AboutPage = (): JSX.Element => {
 
       {/* Call to Action */}
       <div className="container mx-auto px-4 py-16">
-        <div className="bg-gradient-to-r from-emerald-600 to-emerald-500 rounded-2xl p-12 text-center">
+        <div className="bg-gradient-to-r from-cyan-600 to-cyan-500 rounded-2xl p-12 text-center">
           <h2 className="text-3xl font-bold text-white mb-6">Join Our Experimentation Network</h2>
-          <p className="text-emerald-50 mb-8 max-w-2xl mx-auto">
+          <p className="text-cyan-50 mb-8 max-w-2xl mx-auto">
             Experience rigor in telemetry analysis and LLM memo reports. We are here to support your product launch decisions.
           </p>
           <Link href="/register" passHref>
-            <button className="px-8 py-3 bg-white text-emerald-600 rounded-xl font-semibold hover:bg-emerald-50 transition-colors duration-300 cursor-pointer">
+            <button className="px-8 py-3 bg-white text-cyan-600 rounded-xl font-semibold hover:bg-cyan-50 transition-colors duration-300 cursor-pointer">
               Get Started
             </button>
           </Link>

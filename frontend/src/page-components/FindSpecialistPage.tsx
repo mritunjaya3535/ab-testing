@@ -75,7 +75,7 @@ const FindSpecialistPage = () => {
                   value={specialtyQuery}
                   onChange={(e) => setSpecialtyQuery(e.target.value)}
                   placeholder="Specialty (e.g., Cardiologist)"
-                  className="w-full py-3 pl-10 pr-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="w-full py-3 pl-10 pr-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400"
                 />
               </div>
               <div className="relative">
@@ -85,12 +85,12 @@ const FindSpecialistPage = () => {
                   value={locationQuery}
                   onChange={(e) => setLocationQuery(e.target.value)}
                   placeholder="Location (e.g., Wellness City)"
-                  className="w-full py-3 pl-10 pr-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="w-full py-3 pl-10 pr-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400"
                 />
               </div>
               <button
                 onClick={handleSearch}
-                className="w-full bg-emerald-600 py-3 text-white font-semibold rounded-lg cursor-pointer hover:bg-emerald-700 flex items-center justify-center"
+                className="w-full bg-cyan-600 py-3 text-white font-semibold rounded-lg cursor-pointer hover:bg-cyan-700 flex items-center justify-center"
               >
                 <Search className="mr-2" />
                 Search
@@ -104,7 +104,7 @@ const FindSpecialistPage = () => {
             <div>
               {isLoading ? (
                 <div className="flex justify-center items-center h-64">
-                  <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
+                  <Loader2 className="w-12 h-12 text-cyan-500 animate-spin" />
                 </div>
               ) : filteredDoctors.length > 0 ? (
                 <div className="space-y-6">
@@ -147,13 +147,13 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
       <img
         src={imgSrc}
         alt={`Dr. ${doctor.name}`}
-        className="w-24 h-24 rounded-full object-cover border-4 border-emerald-100"
+        className="w-24 h-24 rounded-full object-cover border-4 border-cyan-100"
         onError={() => setImgSrc("/images/user-default.png")} // fallback (same as ProfileCard)
       />
 
       <div className="flex-1">
         <h3 className="text-2xl font-bold text-slate-900">{doctor.name}</h3>
-        <p className="text-emerald-600 font-semibold">{doctor.specialty}</p>
+        <p className="text-cyan-600 font-semibold">{doctor.specialty}</p>
 
         <div className="mt-3 text-slate-600 space-y-2">
           <p className="flex items-center">
@@ -166,7 +166,7 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
 
         <button
           onClick={openAppointmentPage}
-          className="mt-4 inline-flex items-center px-6 py-2 bg-emerald-100 text-emerald-800 cursor-pointer rounded-full hover:bg-emerald-200"
+          className="mt-4 inline-flex items-center px-6 py-2 bg-cyan-100 text-cyan-800 cursor-pointer rounded-full hover:bg-cyan-200"
         >
           <Calendar size={16} className="mr-2" /> Book Appointment
         </button>

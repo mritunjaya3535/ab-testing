@@ -175,29 +175,29 @@ const AppointmentPage = (): JSX.Element => {
 
     if (isConfirmed) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-emerald-500/10 via-emerald-100/30 to-slate-50 font-sans text-slate-800 antialiased pt-24 pb-16">
+            <div className="min-h-screen bg-gradient-to-br from-cyan-500/10 via-cyan-100/30 to-slate-50 font-sans text-slate-800 antialiased pt-24 pb-16">
                 <main className="container mx-auto px-4 py-8">
-                    <div className="max-w-3xl mx-auto bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-8 border border-emerald-100/50">
+                    <div className="max-w-3xl mx-auto bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-8 border border-cyan-100/50">
                         <div className="text-center max-w-xl mx-auto py-8">
-                            <CheckCircle className="w-20 h-20 text-emerald-500 mx-auto mb-6 animate-pulse" />
+                            <CheckCircle className="w-20 h-20 text-cyan-500 mx-auto mb-6 animate-pulse" />
                             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
                                 Appointment{" "}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-emerald-900">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-700 to-cyan-900">
                                     Confirmed!
                                 </span>
                             </h2>
                             <p className="text-slate-600 text-base mt-3 leading-relaxed">
-                                A confirmation email and Google Calendar invite have been dispatched to <strong className="text-emerald-800 font-semibold">{appointmentDetails.patientInfo.email}</strong>.
+                                A confirmation email and Google Calendar invite have been dispatched to <strong className="text-cyan-800 font-semibold">{appointmentDetails.patientInfo.email}</strong>.
                             </p>
 
-                            <div className="mt-8 text-left bg-white border border-emerald-100/50 p-6 rounded-2xl shadow-sm space-y-4">
-                                <h3 className="font-bold text-lg text-emerald-950 border-b border-emerald-100/50 pb-2">Booking Receipt Summary</h3>
+                            <div className="mt-8 text-left bg-white border border-cyan-100/50 p-6 rounded-2xl shadow-sm space-y-4">
+                                <h3 className="font-bold text-lg text-cyan-950 border-b border-cyan-100/50 pb-2">Booking Receipt Summary</h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm text-slate-650">
                                     <p><strong>Patient Name:</strong> {appointmentDetails.patientInfo.name}</p>
                                     <p><strong>Age / Gender:</strong> {appointmentDetails.patientInfo.age} ({appointmentDetails.patientInfo.gender})</p>
                                     <p className="sm:col-span-2"><strong>Contact Details:</strong> {appointmentDetails.patientInfo.phone} | {appointmentDetails.patientInfo.email}</p>
                                     <p className="sm:col-span-2"><strong>Address:</strong> {appointmentDetails.patientInfo.address || 'Not Provided'}</p>
-                                    <div className="sm:col-span-2 border-t border-emerald-100/50 my-1 pt-2"></div>
+                                    <div className="sm:col-span-2 border-t border-cyan-100/50 my-1 pt-2"></div>
                                     <p><strong>Consultation Type:</strong> {appointmentDetails.type}</p>
                                     <p><strong>Assigned Doctor:</strong> Dr. {appointmentDetails.doctor?.name || 'N/A'}</p>
                                     <p className="sm:col-span-2"><strong>Time & Date:</strong> {appointmentDetails.date} at {appointmentDetails.time}</p>
@@ -211,13 +211,13 @@ const AppointmentPage = (): JSX.Element => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-emerald-500/10 via-emerald-100/30 to-slate-50 font-sans text-slate-800 antialiased pt-24 pb-16">
+        <div className="min-h-screen bg-gradient-to-br from-cyan-500/10 via-cyan-100/30 to-slate-50 font-sans text-slate-800 antialiased pt-24 pb-16">
             <main className="container mx-auto px-4 py-8">
                 <div className="max-w-3xl mx-auto space-y-8">
                     <div className="text-center">
                         <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
                             Book an{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-emerald-900">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-700 to-cyan-900">
                                 Appointment
                             </span>
                         </h2>
@@ -229,9 +229,9 @@ const AppointmentPage = (): JSX.Element => {
                     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
 
                         {/* Section 1: Appointment Type */}
-                        <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-emerald-100/50 shadow-md hover:shadow-lg transition-all duration-300">
-                            <h3 className="text-xl font-bold text-emerald-950 mb-6 flex items-center gap-2">
-                                <Stethoscope className="text-emerald-700" size={24} />
+                        <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-cyan-100/50 shadow-md hover:shadow-lg transition-all duration-300">
+                            <h3 className="text-xl font-bold text-cyan-950 mb-6 flex items-center gap-2">
+                                <Stethoscope className="text-cyan-700" size={24} />
                                 1. Select Appointment Type
                             </h3>
                             <div className="flex gap-4">
@@ -243,15 +243,15 @@ const AppointmentPage = (): JSX.Element => {
                                             type="button"
                                             onClick={() => handleSelectField('type', type.title)}
                                             className={`p-5 border-2 rounded-xl text-left transition-all cursor-pointer flex flex-col justify-between flex-1 hover:-translate-y-0.5 ${isSelected
-                                                ? 'border-emerald-600 bg-emerald-50/40 shadow-sm'
-                                                : 'border-slate-200 hover:border-emerald-300 hover:bg-slate-50/50'
+                                                ? 'border-cyan-600 bg-cyan-50/40 shadow-sm'
+                                                : 'border-slate-200 hover:border-cyan-300 hover:bg-slate-50/50'
                                                 }`}
                                         >
                                             <div>
-                                                <span className={`inline-block p-2.5 rounded-lg mb-3 ${isSelected ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
+                                                <span className={`inline-block p-2.5 rounded-lg mb-3 ${isSelected ? 'bg-cyan-100 text-cyan-800' : 'bg-slate-100 text-slate-600'}`}>
                                                     {type.icon}
                                                 </span>
-                                                <h4 className="font-bold text-emerald-950 text-sm">{type.title}</h4>
+                                                <h4 className="font-bold text-cyan-950 text-sm">{type.title}</h4>
                                                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">{type.description}</p>
                                             </div>
                                         </button>
@@ -261,16 +261,16 @@ const AppointmentPage = (): JSX.Element => {
                         </div>
 
                         {/* Section 2: Choose Doctor & Time */}
-                        <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-emerald-100/50 shadow-md hover:shadow-lg transition-all duration-300 space-y-6">
-                            <h3 className="text-xl font-bold text-emerald-950 flex items-center gap-2">
-                                <CalendarIcon className="text-emerald-700" size={24} />
+                        <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-cyan-100/50 shadow-md hover:shadow-lg transition-all duration-300 space-y-6">
+                            <h3 className="text-xl font-bold text-cyan-950 flex items-center gap-2">
+                                <CalendarIcon className="text-cyan-700" size={24} />
                                 2. Choose Doctor & Time
                             </h3>
 
                             <div className="flex flex-col gap-5">
                                 {/* Specialty Selection */}
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Select Specialty</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Select Specialty</label>
                                     <select
                                         value={selectedSpecialty}
                                         onChange={(e) => {
@@ -278,7 +278,7 @@ const AppointmentPage = (): JSX.Element => {
                                             handleSelectField('doctor', null);
                                             handleSelectField('time', '');
                                         }}
-                                        className="w-full p-3 border border-emerald-200 rounded-xl bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl bg-white focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-sm shadow-sm transition-all text-slate-800"
                                     >
                                         <option value="">-- Choose a specialty --</option>
                                         {SPECIALTIES.map(spec => <option key={spec} value={spec}>{spec}</option>)}
@@ -287,11 +287,11 @@ const AppointmentPage = (): JSX.Element => {
 
                                 {/* Doctor Selection */}
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Select Doctor</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Select Doctor</label>
                                     <select
                                         value={appointmentDetails.doctor?.id || ''}
                                         onChange={(e) => handleDoctorChange(e.target.value)}
-                                        className="w-full p-3 border border-emerald-200 rounded-xl bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl bg-white focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-sm shadow-sm transition-all text-slate-800"
                                     >
                                         <option value="">-- Choose a doctor --</option>
                                         {filteredDoctors.map(doc => (
@@ -304,7 +304,7 @@ const AppointmentPage = (): JSX.Element => {
 
                                 {/* Visit Date Selection */}
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Select Date</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Select Date</label>
                                     <input
                                         type="date"
                                         value={appointmentDetails.date}
@@ -313,13 +313,13 @@ const AppointmentPage = (): JSX.Element => {
                                             handleSelectField('time', '');
                                         }}
                                         min={new Date().toISOString().split('T')[0]}
-                                        className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none shadow-sm transition-all text-slate-800"
                                     />
                                 </div>
 
                                 {/* Available Slots Selection */}
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Available Time Slots</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Available Time Slots</label>
                                     {appointmentDetails.doctor && appointmentDetails.date ? (
                                         availableSlots.length > 0 ? (
                                             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -333,10 +333,10 @@ const AppointmentPage = (): JSX.Element => {
                                                             disabled={isDisabled}
                                                             onClick={() => handleSelectField('time', slot.time)}
                                                             className={`px-4 py-2.5 text-xs font-bold rounded-xl border transition-all ${isDisabled
-                                                                    ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                                                                    : isSelected
-                                                                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-md scale-105 cursor-pointer'
-                                                                        : 'bg-white text-emerald-950 border-emerald-100 hover:border-emerald-500 hover:text-emerald-700 hover:shadow-sm cursor-pointer'
+                                                                ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                                                                : isSelected
+                                                                    ? 'bg-cyan-600 text-white border-cyan-600 shadow-md scale-105 cursor-pointer'
+                                                                    : 'bg-white text-cyan-950 border-cyan-100 hover:border-cyan-500 hover:text-cyan-700 hover:shadow-sm cursor-pointer'
                                                                 }`}
                                                         >
                                                             {slot.time}
@@ -355,15 +355,15 @@ const AppointmentPage = (): JSX.Element => {
                         </div>
 
                         {/* Section 3: Patient Details */}
-                        <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-emerald-100/50 shadow-md hover:shadow-lg transition-all duration-300 space-y-6">
-                            <h3 className="text-xl font-bold text-emerald-950 flex items-center gap-2">
-                                <UserIcon className="text-emerald-700" size={24} />
+                        <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-cyan-100/50 shadow-md hover:shadow-lg transition-all duration-300 space-y-6">
+                            <h3 className="text-xl font-bold text-cyan-950 flex items-center gap-2">
+                                <UserIcon className="text-cyan-700" size={24} />
                                 3. Patient Details
                             </h3>
 
                             <div className="flex flex-col gap-5">
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Full Name</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Full Name</label>
                                     <input
                                         type="text"
                                         name="name"
@@ -371,12 +371,12 @@ const AppointmentPage = (): JSX.Element => {
                                         value={appointmentDetails.patientInfo.name}
                                         onChange={handlePatientInfoChange}
                                         placeholder="Patient's full name"
-                                        className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none shadow-sm transition-all text-slate-800"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Age</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Age</label>
                                     <input
                                         type="number"
                                         name="age"
@@ -385,18 +385,18 @@ const AppointmentPage = (): JSX.Element => {
                                         value={appointmentDetails.patientInfo.age}
                                         onChange={handlePatientInfoChange}
                                         placeholder="Age"
-                                        className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none shadow-sm transition-all text-slate-800"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Gender</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Gender</label>
                                     <select
                                         name="gender"
                                         required
                                         value={appointmentDetails.patientInfo.gender}
                                         onChange={handlePatientInfoChange}
-                                        className="w-full p-3 border border-emerald-200 rounded-xl bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl bg-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none shadow-sm transition-all text-slate-800"
                                     >
                                         <option value="">Select gender</option>
                                         <option value="Male">Male</option>
@@ -406,7 +406,7 @@ const AppointmentPage = (): JSX.Element => {
                                 </div>
 
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Phone Number</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Phone Number</label>
                                     <input
                                         type="tel"
                                         name="phone"
@@ -414,13 +414,13 @@ const AppointmentPage = (): JSX.Element => {
                                         value={appointmentDetails.patientInfo.phone}
                                         onChange={handlePatientInfoChange}
                                         placeholder="Phone number"
-                                        className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none shadow-sm transition-all text-slate-800"
                                     />
                                 </div>
 
                                 {!appointmentDetails.patientInfo.email && (
                                     <div>
-                                        <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Email Address</label>
+                                        <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Email Address</label>
                                         <input
                                             type="email"
                                             name="email"
@@ -428,32 +428,32 @@ const AppointmentPage = (): JSX.Element => {
                                             value={appointmentDetails.patientInfo.email}
                                             onChange={handlePatientInfoChange}
                                             placeholder="Email address"
-                                            className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all text-slate-800"
+                                            className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none shadow-sm transition-all text-slate-800"
                                         />
                                     </div>
                                 )}
 
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Address</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Address</label>
                                     <textarea
                                         name="address"
                                         value={appointmentDetails.patientInfo.address}
                                         onChange={handlePatientInfoChange}
                                         rows={3}
                                         placeholder="Current address"
-                                        className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none resize-none shadow-sm transition-all text-slate-800"
                                     ></textarea>
                                 </div>
 
                                 <div>
-                                    <label className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">Symptoms / Concern</label>
+                                    <label className="text-xs font-bold text-cyan-800 uppercase tracking-wider block mb-2">Symptoms / Concern</label>
                                     <textarea
                                         name="concern"
                                         value={appointmentDetails.patientInfo.concern}
                                         onChange={handlePatientInfoChange}
                                         rows={3}
                                         placeholder="Briefly describe your symptoms or medical concern..."
-                                        className="w-full p-3 border border-emerald-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none shadow-sm transition-all text-slate-800"
+                                        className="w-full p-3 border border-cyan-200 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none resize-none shadow-sm transition-all text-slate-800"
                                     ></textarea>
                                 </div>
                             </div>
@@ -464,7 +464,7 @@ const AppointmentPage = (): JSX.Element => {
                             <button
                                 type="submit"
                                 disabled={!isFormValid() || loading}
-                                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl cursor-pointer shadow-md transition-all flex items-center justify-center gap-2 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed border-none text-base hover:scale-[1.01]"
+                                className="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-4 px-6 rounded-2xl cursor-pointer shadow-md transition-all flex items-center justify-center gap-2 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed border-none text-base hover:scale-[1.01]"
                             >
                                 {loading ? 'Processing Booking...' : 'Confirm Appointment'}
                                 <ArrowRight size={18} />

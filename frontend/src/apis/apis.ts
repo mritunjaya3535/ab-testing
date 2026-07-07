@@ -6,16 +6,23 @@ const api = axios.create({ baseURL });
 
 // Mapped Auth to Spring Boot A/B testing backend
 export const signInApi = (signInRequest: SignInRequest, role: string) => {
-  const username = signInRequest.email.includes('@') ? signInRequest.email.split('@')[0] : signInRequest.email;
-  // Mapped roles: OWNER, VIEWER, ADMIN
   const backendRole = role.toUpperCase() === "ADMIN" ? "ADMIN" : role.toUpperCase() === "DOCTOR" || role.toUpperCase() === "OWNER" ? "OWNER" : "VIEWER";
-  return api.post(`/api/auth/login?username=${username}&role=${backendRole}`);
+  return api.post(`/api/auth/login`, {
+    email: signInRequest.email,
+    password: signInRequest.password,
+    role: backendRole
+  });
 };
 
 export const signUpApi = (signUpRequest: Omit<SignUpRequest, 'role'>, role: string) => {
-  const username = signUpRequest.email.includes('@') ? signUpRequest.email.split('@')[0] : signUpRequest.email;
   const backendRole = role.toUpperCase() === "ADMIN" ? "ADMIN" : role.toUpperCase() === "DOCTOR" || role.toUpperCase() === "OWNER" ? "OWNER" : "VIEWER";
-  return api.post(`/api/auth/register?username=${username}&role=${backendRole}`);
+  return api.post(`/api/auth/register`, {
+    username: signUpRequest.name,
+    email: signUpRequest.email,
+    password: signUpRequest.password,
+    role: backendRole,
+    profile: "/images/user-default.png"
+  });
 };
 
 export const signInByGoogleApi = (code: string, role: string) => {

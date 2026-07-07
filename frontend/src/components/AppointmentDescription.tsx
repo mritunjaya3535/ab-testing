@@ -13,13 +13,13 @@ const AppointmentDescription: React.FC<AppointmentDescriptionProps> = ({ details
                 {
                     details.status !== 'Cancelled' ? (
                         <div className="relative">
-                            <CheckCircle className="w-20 h-20 text-emerald-500 drop-shadow-lg" />
-                            <div className="absolute inset-0 animate-ping bg-emerald-400 rounded-full opacity-20" />
+                            <CheckCircle className="w-20 h-20 text-cyan-500 drop-shadow-lg" />
+                            <div className="absolute inset-0 animate-ping bg-cyan-400 rounded-full opacity-20" />
                         </div>
                     ) : (
                         <div className="relative">
-                            <XCircle className="w-20 h-20 text-emerald-500 drop-shadow-lg" />
-                            <div className="absolute inset-0 animate-ping bg-emerald-400 rounded-full opacity-20" />
+                            <XCircle className="w-20 h-20 text-cyan-500 drop-shadow-lg" />
+                            <div className="absolute inset-0 animate-ping bg-cyan-400 rounded-full opacity-20" />
                         </div>
                     )
                 }
@@ -32,7 +32,7 @@ const AppointmentDescription: React.FC<AppointmentDescriptionProps> = ({ details
             </div>
 
             {/* Appointment summary card */}
-            <div className="mt-8 w-full max-w-lg bg-white shadow-xl rounded-2xl border border-slate-200 p-8 transition-all hover:shadow-2xl hover:border-emerald-100">
+            <div className="mt-8 w-full max-w-lg bg-white shadow-xl rounded-2xl border border-slate-200 p-8 transition-all hover:shadow-2xl hover:border-cyan-100">
                 <h3 className="font-bold text-xl sm:text-2xl mb-6 text-slate-800 border-b border-slate-200 pb-2">
                     Appointment Summary
                 </h3>
@@ -59,7 +59,7 @@ const AppointmentDescription: React.FC<AppointmentDescriptionProps> = ({ details
                     </p>
                     <p>
                         <strong className="font-semibold text-slate-900">Doctor:</strong>{" "}
-                        <span className="text-emerald-700 font-medium">
+                        <span className="text-cyan-700 font-medium">
                             {details.doctor?.name || "N/A"}
                         </span>{" "}
                         ({details.doctor?.specialty || "N/A"})

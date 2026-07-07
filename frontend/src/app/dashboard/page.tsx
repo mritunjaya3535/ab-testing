@@ -32,46 +32,18 @@ interface AuditRecord {
 }
 
 export default function DashboardRoute(): JSX.Element {
-  const { logout } = useAuth();
+  const { logout, userSession } = useAuth();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"dashboard" | "create" | "detail" | "ingestion" | "audit">("dashboard");
   const [selectedExpId, setSelectedExpId] = useState<string | null>(null);
 
-  // RBAC Mock Settings
-  const [userRole, setUserRole] = useState("OWNER");
-  const [username, setUsername] = useState("owner_alice");
-  const [systemUsers, setSystemUsers] = useState<User[]>([]);
+  // Derive active user configuration from auth context
+  const username = userSession?.name || "viewer_bob";
+  const userRole = userSession?.role === "Admin" ? "ADMIN" : userSession?.role === "Doctor" ? "OWNER" : "VIEWER";
 
   // Audit Logs
   const [auditLogs, setAuditLogs] = useState<AuditRecord[]>([]);
   const [auditLoading, setAuditLoading] = useState(false);
-
-  // Fetch users on startup
-  useEffect(() => {
-    fetch(`${BACKEND_URL}/api/auth/users`)
-      .then(res => res.json())
-      .then(data => {
-        setSystemUsers(data);
-        const current = data.find((u: User) => u.username === username);
-        if (current) setUserRole(current.role);
-      })
-      .catch(e => {
-        console.error("Error fetching system users: ", e);
-        // Fallback mock users if backend is starting up
-        setSystemUsers([
-          { id: "1", username: "admin", role: "ADMIN" },
-          { id: "2", username: "owner_alice", role: "OWNER" },
-          { id: "3", username: "viewer_bob", role: "VIEWER" }
-        ]);
-      });
-  }, [username]);
-
-  const handleUserChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const sel = e.target.value;
-    setUsername(sel);
-    const current = systemUsers.find(u => u.username === sel);
-    if (current) setUserRole(current.role);
-  };
 
   const navigateToDetail = (id: string) => {
     setSelectedExpId(id);
@@ -177,23 +149,14 @@ export default function DashboardRoute(): JSX.Element {
 
               <div className="h-4 w-px bg-gray-200 hidden lg:block" />
 
-              {/* Selector */}
+              {/* Active User display */}
               <div className="flex items-center gap-2">
                 <div className="h-7 w-7 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0 border border-emerald-100">
                   <Users className="h-3.5 w-3.5 text-emerald-600" />
                 </div>
-                <div className="relative">
-                  <select
-                    value={username}
-                    onChange={handleUserChange}
-                    className="appearance-none bg-white border border-gray-200 hover:border-emerald-300 text-gray-800 text-xs font-bold rounded-lg pl-2.5 pr-7 py-1.5 cursor-pointer outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-3xs"
-                  >
-                    {systemUsers.map(u => (
-                      <option key={u.id} value={u.username}>{u.username} ({u.role})</option>
-                    ))}
-                  </select>
-                  <ChevronDown className="h-3.5 w-3.5 text-gray-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
+                <span className="text-gray-700 text-xs font-bold">
+                  {username}
+                </span>
               </div>
 
               <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider border ${userRole === "OWNER" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :

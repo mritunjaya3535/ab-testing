@@ -11,6 +11,7 @@ interface AuthContextType {
     signup: (SignUpRequest: SignUpRequest) => Promise<boolean>;
     logout: () => void;
     googleLogin: (codeResponse: any, role: string) => Promise<boolean>;
+    getUser: () => Promise<any>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -102,6 +103,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
+    const getUser = async (): Promise<any> => {
+        if (!userSession) return null;
+        const isDoctor = userSession.role === "Doctor";
+        return {
+            id: isDoctor ? "DOC-mock" : "PAT-mock",
+            name: userSession.name,
+            email: userSession.email,
+            detailsComplete: true,
+            status: "active",
+            isVerified: true,
+            profileUrl: userSession.profile,
+            age: 35,
+            phone: "555-0199",
+            address: "123 Medical Way",
+            upcomingAppointments: [],
+            medicalRecords: [],
+            specialty: "General Medicine",
+            qualifications: "MD, MBBS",
+            experience: "8 years",
+            availability: ["Monday", "Wednesday", "Friday"],
+            timeSlots: ["09:00 AM", "10:00 AM", "11:00 AM"],
+            notifications: {
+                appointmentReminders: true,
+                healthTips: true,
+                promotionalUpdates: false
+            }
+        };
+    };
+
     const value = {
         userSession,
         isAuthenticated: !!userSession,
@@ -109,7 +139,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         login,
         signup,
         logout,
-        googleLogin
+        googleLogin,
+        getUser
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

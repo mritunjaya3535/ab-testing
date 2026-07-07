@@ -1,5 +1,5 @@
 import axios from "axios";
-import { SignInRequest, SignUpRequest, PatientFormData, DoctorFormData, AppointmentDetails } from "@/types/type";
+import { SignInRequest, SignUpRequest, PatientFormData, DoctorFormData, AppointmentDetails, Doctor } from "@/types/type";
 
 const baseURL = "http://localhost:8081";
 const api = axios.create({ baseURL });
@@ -36,7 +36,34 @@ export const registerDoctorApi = (registrationForm: DoctorFormData) => {
 };
 
 export const getDoctorsApi = () => {
-  return Promise.resolve({ data: [] });
+  const mockDoctor: Doctor = {
+    id: "doc-1",
+    name: "Dr. Jane Smith",
+    email: "janesmith@wellnest.com",
+    password: "password",
+    detailsComplete: true,
+    specialty: "Cardiologist",
+    qualifications: "MD, FACC",
+    address: "456 Heartbeat Blvd, Wellness City",
+    phone: "555-0199",
+    experience: "10 years",
+    profileUrl: "/images/doctor1.jpg",
+    availability: ["Monday", "Wednesday"],
+    timeSlots: ["09:00 AM", "10:00 AM"],
+    upcomingAppointments: [],
+    medicalRecords: [],
+    lat: 40.7128,
+    lng: -74.0060,
+    notifications: {
+      appointmentReminders: true,
+      healthTips: true,
+      promotionalUpdates: false
+    }
+  };
+  return Promise.resolve({
+    status: 200,
+    data: { doctors: [mockDoctor] }
+  } as any);
 };
 
 export const bookAppointmentApi = (appointment: Omit<AppointmentDetails, 'id'>) => {
@@ -44,7 +71,33 @@ export const bookAppointmentApi = (appointment: Omit<AppointmentDetails, 'id'>) 
 };
 
 export const getAppointmentApi = (id: string) => {
-  return Promise.resolve({ data: { success: true } });
+  return Promise.resolve({
+    status: 200,
+    data: {
+      success: true,
+      appointment: {
+        _id: id,
+        patientId: {
+          name: "John Doe",
+          age: "45",
+          gender: "Male",
+          phone: "555-0100",
+          address: "789 Pine Rd, Wellness City"
+        },
+        scheduledTime: new Date().toISOString(),
+        status: "pending",
+        type: "New Consultation",
+        doctor: null
+      } as any,
+      summary: {
+        preVisitSummary: "Symptom checkup - patient reports mild chest discomfort and fatigue.",
+        doctorNotes: "",
+        prescription: "",
+        postVisitSummary: "",
+        urgencyLevel: "medium"
+      } as any
+    }
+  } as any);
 };
 
 export const smartConsultApi = (symptoms: string) => {
@@ -52,19 +105,76 @@ export const smartConsultApi = (symptoms: string) => {
 };
 
 export const adminGetStatsApi = () => {
-  return Promise.resolve({ data: { success: true } });
+  return Promise.resolve({
+    status: 200,
+    data: {
+      success: true,
+      stats: {
+        totalAppointments: 12,
+        completedAppointments: 8,
+        totalDoctors: 4,
+        totalPatients: 10
+      }
+    }
+  } as any);
 };
 
 export const adminGetAppointmentsApi = () => {
-  return Promise.resolve({ data: [] });
+  const mockAppointment = {
+    _id: "appt-1",
+    patientId: {
+      name: "John Doe",
+      age: "45",
+      gender: "Male",
+      phone: "555-0100",
+      address: "789 Pine Rd, Wellness City"
+    },
+    scheduledTime: new Date().toISOString(),
+    status: "pending",
+    type: "New Consultation",
+    doctor: null
+  };
+  return Promise.resolve({
+    status: 200,
+    data: { appointments: [mockAppointment] }
+  } as any);
 };
 
 export const doctorGetAppointmentsApi = () => {
-  return Promise.resolve({ data: [] });
+  const mockAppointment = {
+    _id: "appt-1",
+    patientId: {
+      name: "John Doe",
+      age: "45",
+      gender: "Male",
+      phone: "555-0100",
+      address: "789 Pine Rd, Wellness City"
+    },
+    scheduledTime: new Date().toISOString(),
+    status: "pending",
+    type: "New Consultation",
+    doctor: null
+  };
+  return Promise.resolve({
+    status: 200,
+    data: { appointments: [mockAppointment] }
+  } as any);
 };
 
 export const doctorSubmitSummaryApi = (appointmentId: string, summaryData: any) => {
-  return Promise.resolve({ data: { success: true } });
+  return Promise.resolve({
+    status: 200,
+    data: {
+      success: true,
+      summary: {
+        preVisitSummary: "Symptom checkup",
+        doctorNotes: summaryData.doctorNotes,
+        prescription: summaryData.prescription,
+        postVisitSummary: "AI Generated Post-Visit summary based on your clinical notes:\nPatient is advised to rest and take the prescribed medications. Follow-up if symptoms persist.",
+        urgencyLevel: "medium"
+      }
+    }
+  } as any);
 };
 
 export const adminCreateDoctorApi = (doctorData: any) => {
@@ -76,7 +186,17 @@ export const adminUpdateDoctorApi = (doctorId: string, doctorData: any) => {
 };
 
 export const getDoctorSlotsApi = (doctorId: string, date: string) => {
-  return Promise.resolve({ data: [] });
+  return Promise.resolve({
+    status: 200,
+    data: {
+      slots: [
+        { time: "09:00 AM", available: true },
+        { time: "10:00 AM", available: true },
+        { time: "11:00 AM", available: false },
+        { time: "02:00 PM", available: true }
+      ]
+    }
+  } as any);
 };
 
 export const getRecordApi = async (id: string) => {
@@ -89,6 +209,7 @@ export const getRecordApi = async (id: string) => {
         time: "10:00 AM",
         type: "Online",
         doctor: null,
+        status: "completed",
         patientInfo: {
           name: "Mock Patient",
           age: "30",

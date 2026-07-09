@@ -1,1 +1,11 @@
 src/main/resources/application.properties
+target/
+*.class
+.idea/
+.settings/
+.temp/
+.metadata/
+.classpath
+.project
+*.iml
+*.log

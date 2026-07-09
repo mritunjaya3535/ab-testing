@@ -2,16 +2,18 @@
 import React, { JSX, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { values } from '../data/getValues';
-import {
-  CheckCircleIcon,
-} from '@heroicons/react/24/outline';
-import getTestimonials from '../context/FeedbackContext';
-import LoadingSpinner from './LoadingPage';
-import FeedbackForm from '../components/FeedbackForm';
+import { values } from '@/data/getValues';
+import { CheckCircleIcon } from '@heroicons/react/24/outline';
+import getTestimonials from '@/context/FeedbackContext';
+import LoadingSpinner from '@/components/LoadingPage';
+import FeedbackForm from '@/components/FeedbackForm';
 import { Testimonial } from '@/types/type';
+import Footer from '@/components/Footer';
+import dynamic from 'next/dynamic';
 
-const AboutPage = (): JSX.Element => {
+const Header = dynamic(() => import("@/components/Header"), { ssr: false });
+
+const AboutPageContent = (): JSX.Element => {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isMounted, setIsMounted] = useState<boolean>(false);
 
@@ -169,6 +171,14 @@ const AboutPage = (): JSX.Element => {
       </div>
     </div>
   );
-}
+};
 
-export default AboutPage;
+export default function AboutPage() {
+  return (
+    <>
+      <Header />
+      <AboutPageContent />
+      <Footer />
+    </>
+  );
+}

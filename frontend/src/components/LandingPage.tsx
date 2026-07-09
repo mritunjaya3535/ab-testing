@@ -5,7 +5,7 @@ import Link from 'next/link';
 import getTestimonials from '../context/FeedbackContext';
 import { FaChartLine, FaShieldAlt } from 'react-icons/fa';
 import { Testimonial } from '@/types/type';
-import LoadingSpinner from '@/page-components/LoadingPage';
+import LoadingSpinner from '@/components/LoadingPage';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 

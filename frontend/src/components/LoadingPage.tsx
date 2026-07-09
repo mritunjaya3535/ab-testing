@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 
 const LoadingSpinner: React.FC = () => (
   <div className="min-h-screen flex items-center justify-center">

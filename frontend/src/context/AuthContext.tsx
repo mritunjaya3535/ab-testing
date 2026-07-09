@@ -1,5 +1,5 @@
 'use client';
-import { signInApi, signUpApi } from "@/apis/apis";
+import { signInApi, signUpApi, signInByGoogleApi } from "@/apis/apis";
 import { SignInRequest, SignUpRequest, UserSession } from "@/types/type";
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
@@ -89,8 +89,39 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const googleLogin = async (codeResponse: any, role: string): Promise<boolean> => {
-        // Fallback or simple mock google auth
-        return false;
+        try {
+            const code = codeResponse?.code || codeResponse;
+            if (!code) {
+                console.error("No authorization code in codeResponse");
+                return false;
+            }
+            const response = await signInByGoogleApi(code, role);
+
+            if (response && response.data) {
+                const user = response.data;
+                
+                let mappedRole = "Patient";
+                if (user.role === "ADMIN") mappedRole = "Admin";
+                else if (user.role === "OWNER") mappedRole = "Doctor";
+                else if (user.role === "VIEWER") mappedRole = "Patient";
+
+                const userDetails: UserSession = {
+                    email: user.email || (user.username + "@wellnest.com"),
+                    name: user.username,
+                    role: mappedRole,
+                    token: user.verificationToken || "mock-google-token",
+                    profile: user.profile || "/images/user-default.png"
+                };
+
+                setUserSession(userDetails);
+                localStorage.setItem("userSession", JSON.stringify(userDetails));
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error("Google login failed:", error);
+            return false;
+        }
     };
 
     const logout = (): void => {

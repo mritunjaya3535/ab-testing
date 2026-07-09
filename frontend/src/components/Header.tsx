@@ -30,9 +30,6 @@ const Header = (): JSX.Element => {
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center justify-center">
             <Link href="/" className="flex items-center">
-              <div className="h-auto w-7 relative">
-                <Image src={'/images/mascot.png'} height={500} width={500} alt='hero' className='h-auto w-7' />
-              </div>
               <span className="ml-2 text-xl font-bold text-cyan-800 tracking-tight">AlphaBeta Spend</span>
             </Link>
           </div>

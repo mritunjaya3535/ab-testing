@@ -107,7 +107,8 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
   const handleGoogleAuthentication = useGoogleLogin({
     onSuccess: handleGoogleLoginSuccess,
     onError: handleGoogleLoginError,
-    flow: "auth-code"
+    flow: "auth-code",
+    redirect_uri: process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI || "http://localhost:5173/auth/callback"
   });
 
   return (
@@ -117,7 +118,7 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
           {/* Left side image (hidden on small screens) */}
           <div className="hidden md:block md:w-1/2 relative">
             <Image
-              src="/images/register.jpg"
+              src="/images/register3.jpg"
               alt="Register illustration"
               fill
               className="object-cover"
@@ -126,14 +127,6 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
           <div className="w-full md:w-1/2 p-8 space-y-8">
             {/* Logo and Title */}
             <div className="text-center">
-              <div className="relative w-20 h-20 mx-auto mb-2">
-                <Image
-                  src="/images/mascot.png"
-                  alt="WellNest Logo"
-                  fill
-                  className="object-contain"
-                />
-              </div>
               <h2 className="text-2xl font-bold text-gray-900">Create Your Account</h2>
               <p className="mt-1 text-xs text-gray-600">
                 Join the AlphaBeta Spend Experimentation Hub workspace
@@ -305,7 +298,10 @@ const RegisterForm = ({ userType }: RegisterFormProps): JSX.Element => {
                 <div className="mt-4">
                   <button
                     type="button"
-                    onClick={handleGoogleAuthentication}
+                    onClick={() => {
+                      localStorage.setItem("oauth_role", role);
+                      handleGoogleAuthentication();
+                    }}
                     disabled={loadingGoogle}
                     aria-label="Continue with Google"
                     className="w-full cursor-pointer disabled:cursor-not-allowed inline-flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
